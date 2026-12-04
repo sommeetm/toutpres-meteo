@@ -98,6 +98,29 @@ function formatDayFr(isoDate: string, idx: number): string {
   return d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
 }
 
+function isNightAtTime(
+  timeHHMM: string,
+  sunriseHHMM?: string,
+  sunsetHHMM?: string
+): boolean {
+  const toMinutes = (hhmm?: string) => {
+    if (!hhmm || !hhmm.includes(":")) return null;
+    const [h, m] = hhmm.split(":").map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return null;
+    return h * 60 + m;
+  };
+
+  const current = toMinutes(timeHHMM);
+  const sunrise = toMinutes(sunriseHHMM);
+  const sunset = toMinutes(sunsetHHMM);
+
+  if (current === null) return false;
+  if (sunrise !== null && sunset !== null) {
+    return current < sunrise || current >= sunset;
+  }
+  return current < 7 * 60 + 30 || current >= 18 * 60;
+}
+
 function degToCardinal(deg: number): string {
   const dirs = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
   return dirs[Math.round(((deg % 360) / 45)) % 8];
@@ -343,6 +366,15 @@ export default function MeteoSommePage() {
       })
     : null;
 
+  const nowHHMM = new Date().toTimeString().slice(0, 5);
+  const isCurrentNight = secteur
+    ? isNightAtTime(
+        nowHHMM,
+        secteur.daily[0]?.leverSoleil,
+        secteur.daily[0]?.coucherSoleil
+      )
+    : false;
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#07111F] via-[#091424] to-[#0B1728] text-slate-100">
       {/* En-tête Bento lumineux et institutionnel */}
@@ -477,6 +509,7 @@ export default function MeteoSommePage() {
                       <WeatherIcon
                         icon={secteur.actuel.weather.icon}
                         label={secteur.actuel.weather.label}
+                        isNight={isCurrentNight}
                         className="w-7 h-7"
                       />
                     </div>
@@ -622,6 +655,11 @@ export default function MeteoSommePage() {
                       <WeatherIcon
                         icon={h.weather.icon}
                         label={h.weather.label}
+                        isNight={isNightAtTime(
+                          h.heure,
+                          secteur.daily[0]?.leverSoleil,
+                          secteur.daily[0]?.coucherSoleil
+                        )}
                         className="w-5 h-5"
                       />
                     </div>
