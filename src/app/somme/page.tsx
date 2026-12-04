@@ -9,6 +9,7 @@ import {
   Compass,
   Droplets,
   LayoutGrid,
+  LocateFixed,
   MapPin,
   ShieldAlert,
   Sparkles,
@@ -88,6 +89,8 @@ interface MeteoSommePayload {
   secteurs: SecteurMeteo[];
 }
 
+const GEO_ID = "ma-position";
+
 function formatDayFr(isoDate: string, idx: number): string {
   if (idx === 0) return "Aujourd'hui";
   if (idx === 1) return "Demain";
@@ -95,9 +98,183 @@ function formatDayFr(isoDate: string, idx: number): string {
   return d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
 }
 
+function degToCardinal(deg: number): string {
+  const dirs = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+  return dirs[Math.round(((deg % 360) / 45)) % 8];
+}
+
+function wmoToWeatherInfo(code: number): WeatherInfo {
+  if (code === 0) return { label: "Ensoleillé", icon: "clear" };
+  if (code === 1 || code === 2) return { label: "Variable", icon: "partly" };
+  if (code === 3) return { label: "Couvert", icon: "cloud" };
+  if (code === 45 || code === 48) return { label: "Brouillard", icon: "fog" };
+  if (code >= 51 && code <= 57) return { label: "Bruine", icon: "drizzle" };
+  if (code >= 61 && code <= 67) return { label: "Pluie", icon: "rain" };
+  if (code >= 71 && code <= 77) return { label: "Neige", icon: "snow" };
+  if (code >= 80 && code <= 82) return { label: "Averses", icon: "rain" };
+  if (code >= 85 && code <= 86) return { label: "Averses de neige", icon: "snow" };
+  if (code >= 95) return { label: "Orage", icon: "thunder" };
+  return { label: "Variable", icon: "partly" };
+}
+
+function computeCreneauxSecs(
+  times: string[],
+  precipProb: number[],
+  precipMm: number[]
+): string[] {
+  const todayStr = times[0]?.slice(0, 10) ?? "";
+  const dryHours: number[] = [];
+
+  times.forEach((iso, i) => {
+    if (!iso.startsWith(todayStr)) return;
+    const hour = Number(iso.slice(11, 13));
+    if (hour >= 7 && hour <= 22) {
+      const prob = precipProb[i] ?? 0;
+      const mm = precipMm[i] ?? 0;
+      if (prob < 35 && mm < 0.2) {
+        dryHours.push(hour);
+      }
+    }
+  });
+
+  if (dryHours.length === 0) return [];
+
+  const slots: string[] = [];
+  let start = dryHours[0];
+  let prev = dryHours[0];
+
+  for (let i = 1; i <= dryHours.length; i++) {
+    const curr = dryHours[i];
+    if (curr === prev + 1) {
+      prev = curr;
+    } else {
+      const endHour = Math.min(prev + 1, 23);
+      slots.push(`${String(start).padStart(2, "0")}h–${String(endHour).padStart(2, "0")}h`);
+      start = curr;
+      prev = curr;
+    }
+  }
+
+  return slots;
+}
+
+async function resolveCityName(lat: number, lon: number): Promise<string> {
+  try {
+    const res = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10`,
+      { headers: { Accept: "application/json" } }
+    );
+    if (!res.ok) return "Ma position";
+    const json = await res.json();
+    return (
+      json?.address?.city ||
+      json?.address?.town ||
+      json?.address?.village ||
+      json?.address?.municipality ||
+      "Ma position"
+    );
+  } catch {
+    return "Ma position";
+  }
+}
+
+async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMeteo> {
+  const [weatherRes, airRes, cityName] = await Promise.all([
+    fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=7`
+    ),
+    fetch(
+      `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5`
+    ),
+    resolveCityName(lat, lon),
+  ]);
+
+  if (!weatherRes.ok) {
+    throw new Error("Impossible de récupérer la météo à votre position.");
+  }
+
+  const wJson = await weatherRes.json();
+  const aJson = airRes.ok ? await airRes.json() : null;
+
+  const nowIso = new Date().toISOString().slice(0, 13);
+  const hTimes: string[] = wJson.hourly?.time ?? [];
+  const startIdx = Math.max(
+    0,
+    hTimes.findIndex((t) => t.slice(0, 13) >= nowIso)
+  );
+
+  const hourly: HourlyItem[] = hTimes.slice(startIdx, startIdx + 24).map((iso, offset) => {
+    const idx = startIdx + offset;
+    const code = wJson.hourly.weather_code?.[idx] ?? 0;
+    return {
+      heure: iso.slice(11, 16),
+      temp: Math.round(wJson.hourly.temperature_2m?.[idx] ?? 0),
+      pluieProb: Math.round(wJson.hourly.precipitation_probability?.[idx] ?? 0),
+      pluieMm: Number((wJson.hourly.precipitation?.[idx] ?? 0).toFixed(1)),
+      rafales: Math.round(wJson.hourly.wind_gusts_10m?.[idx] ?? 0),
+      weather: wmoToWeatherInfo(code),
+    };
+  });
+
+  const dDates: string[] = wJson.daily?.time ?? [];
+  const daily: DailyItem[] = dDates.map((date, idx) => ({
+    date,
+    weather: wmoToWeatherInfo(wJson.daily.weather_code?.[idx] ?? 0),
+    tempMin: Math.round(wJson.daily.temperature_2m_min?.[idx] ?? 0),
+    tempMax: Math.round(wJson.daily.temperature_2m_max?.[idx] ?? 0),
+    pluieMm: Number((wJson.daily.precipitation_sum?.[idx] ?? 0).toFixed(1)),
+    pluieProb: Math.round(wJson.daily.precipitation_probability_max?.[idx] ?? 0),
+    ventMax: Math.round(wJson.daily.wind_speed_10m_max?.[idx] ?? 0),
+    rafalesMax: Math.round(wJson.daily.wind_gusts_10m_max?.[idx] ?? 0),
+    uvMax: Math.round(wJson.daily.uv_index_max?.[idx] ?? 0),
+    leverSoleil: (wJson.daily.sunrise?.[idx] ?? "").slice(11, 16) || "--:--",
+    coucherSoleil: (wJson.daily.sunset?.[idx] ?? "").slice(11, 16) || "--:--",
+  }));
+
+  const aqi = Math.round(aJson?.current?.european_aqi ?? 30);
+  const niveau =
+    aqi <= 20 ? "Bon" : aqi <= 40 ? "Correct" : aqi <= 60 ? "Moyen" : "Dégradé";
+
+  const currentCode = wJson.current?.weather_code ?? 0;
+  const windDeg = wJson.current?.wind_direction_10m ?? 0;
+
+  return {
+    id: GEO_ID,
+    nom: cityName,
+    zone: `Géolocalisation (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
+    littoral: false,
+    actuel: {
+      temp: Math.round(wJson.current?.temperature_2m ?? 0),
+      ressenti: Math.round(wJson.current?.apparent_temperature ?? 0),
+      pluieMm: Number((wJson.current?.precipitation ?? 0).toFixed(1)),
+      ventKmh: Math.round(wJson.current?.wind_speed_10m ?? 0),
+      rafalesKmh: Math.round(wJson.current?.wind_gusts_10m ?? 0),
+      direction: degToCardinal(windDeg),
+      weather: wmoToWeatherInfo(currentCode),
+    },
+    air: {
+      aqi,
+      niveau,
+      couleur: "emerald",
+      pm10: Math.round(aJson?.current?.pm10 ?? 12),
+      pm25: Math.round(aJson?.current?.pm2_5 ?? 8),
+    },
+    creneauxSecs: computeCreneauxSecs(
+      hTimes,
+      wJson.hourly?.precipitation_probability ?? [],
+      wJson.hourly?.precipitation ?? []
+    ),
+    hourly,
+    daily,
+  };
+}
+
 export default function MeteoSommePage() {
   const [data, setData] = useState<MeteoSommePayload | null>(null);
   const [selectedId, setSelectedId] = useState<string>("amiens");
+  const [geoSecteur, setGeoSecteur] = useState<SecteurMeteo | null>(null);
+  const [geoLoading, setGeoLoading] = useState<boolean>(false);
+  const [geoError, setGeoError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -110,8 +287,52 @@ export default function MeteoSommePage() {
       .catch((e) => setError(e.message));
   }, []);
 
-  const secteur =
-    data?.secteurs.find((s) => s.id === selectedId) ?? data?.secteurs[0] ?? null;
+  function handleLocateMe() {
+    setGeoError(null);
+
+    if (typeof window === "undefined" || !("geolocation" in navigator)) {
+      setGeoError("La géolocalisation n'est pas prise en charge par ce navigateur.");
+      return;
+    }
+
+    setGeoLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const built = await fetchGeolocSecteur(
+            pos.coords.latitude,
+            pos.coords.longitude
+          );
+          setGeoSecteur(built);
+          setSelectedId(GEO_ID);
+        } catch (err) {
+          setGeoError(
+            err instanceof Error
+              ? err.message
+              : "Erreur lors de la récupération de la météo locale."
+          );
+        } finally {
+          setGeoLoading(false);
+        }
+      },
+      (err) => {
+        setGeoLoading(false);
+        if (err.code === err.PERMISSION_DENIED) {
+          setGeoError(
+            "Accès à la position refusé. Autorisez la géolocalisation dans votre navigateur pour utiliser ce mode."
+          );
+        } else {
+          setGeoError("Impossible de déterminer votre position actuelle.");
+        }
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    );
+  }
+
+  const secteur: SecteurMeteo | null =
+    selectedId === GEO_ID && geoSecteur
+      ? geoSecteur
+      : data?.secteurs.find((s) => s.id === selectedId) ?? data?.secteurs[0] ?? null;
 
   const updatedLabel = data?.updatedAt
     ? new Date(data.updatedAt).toLocaleString("fr-FR", {
@@ -159,8 +380,8 @@ export default function MeteoSommePage() {
               La météo locale dans la Somme
             </h1>
             <p className="text-sm sm:text-base text-slate-200/90 mt-1.5 max-w-2xl leading-relaxed">
-              Prévisions haute résolution par secteur, vent sur le littoral, créneaux secs du
-              jour et qualité de l&apos;air.
+              Prévisions haute résolution par secteur ou selon votre position actuelle, vent sur le
+              littoral, créneaux secs du jour et qualité de l&apos;air.
             </p>
           </div>
         </div>
@@ -181,17 +402,36 @@ export default function MeteoSommePage() {
 
         {data && secteur && (
           <>
-            {/* Sélecteur rapide des 10 secteurs */}
+            {/* Sélecteur rapide des 10 secteurs + Géolocalisation */}
             <section className="rounded-3xl bg-[#13273B] border border-white/15 ring-1 ring-white/10 p-4 sm:p-5 shadow-xl">
-              <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#31C6FF]" /> Choisir un secteur du 80
+                  <MapPin className="w-3.5 h-3.5 text-[#31C6FF]" /> Choisir un secteur du 80 ou votre position
                 </span>
                 <span className="text-xs font-bold text-[#E8CE91]">{secteur.zone}</span>
               </div>
+
               <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  disabled={geoLoading}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold transition cursor-pointer ${
+                    selectedId === GEO_ID
+                      ? "bg-[#31C6FF] text-[#07111F] shadow-md shadow-[#31C6FF]/25 ring-2 ring-white/50"
+                      : "bg-[#167D67]/45 hover:bg-[#167D67]/70 text-emerald-100 border border-emerald-300/40"
+                  }`}
+                >
+                  <LocateFixed className="w-3.5 h-3.5" />
+                  {geoLoading
+                    ? "Localisation..."
+                    : geoSecteur
+                    ? `${geoSecteur.nom} • ${geoSecteur.actuel.temp}°`
+                    : "Ma position"}
+                </button>
+
                 {data.secteurs.map((s) => {
-                  const active = s.id === secteur.id;
+                  const active = s.id === secteur.id && selectedId !== GEO_ID;
                   return (
                     <button
                       key={s.id}
@@ -208,6 +448,12 @@ export default function MeteoSommePage() {
                   );
                 })}
               </div>
+
+              {geoError && (
+                <p className="mt-3 text-xs font-bold text-[#F3DFAD] bg-[#091524]/70 border border-[#C8A04A]/40 rounded-2xl px-3.5 py-2.5">
+                  {geoError}
+                </p>
+              )}
             </section>
 
             {/* Grille Bento principale : les 4 tuiles thématiques */}
