@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-somme-sand: #F6F3EC;
+  --color-somme-pebble: #E2DDD2;
+  --color-somme-sea: #0F4C5C;
+  --color-somme-lagoon: #1B7A8C;
+  --color-somme-marsh: #2E6F5E;
+}
