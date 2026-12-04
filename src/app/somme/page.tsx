@@ -17,6 +17,7 @@ import {
   Sunset,
   Wind,
 } from "lucide-react";
+import { WeatherIcon } from "@/components/WeatherIcon";
 
 interface WeatherInfo {
   label: string;
@@ -211,21 +212,30 @@ export default function MeteoSommePage() {
 
             {/* Grille Bento principale : les 4 tuiles thématiques */}
             <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {/* Tuile 1 : Conditions actuelles (#1E4A5F — Bleu pétrole clair) */}
+              {/* Tuile 1 : Conditions actuelles */}
               <article className="rounded-3xl bg-gradient-to-br from-[#275E78] to-[#1E4A5F] border border-[#31C6FF]/40 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
                 <div>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9BE3FF]">
                     En ce moment • {secteur.nom}
                   </span>
-                  <div className="mt-3 flex items-baseline gap-3">
-                    <span className="text-4xl font-black text-white">
-                      {secteur.actuel.temp}°C
-                    </span>
-                    <span className="text-xs font-bold text-slate-100/90">
-                      Ressenti {secteur.actuel.ressenti}°C
-                    </span>
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-4xl font-black text-white">
+                        {secteur.actuel.temp}°C
+                      </span>
+                      <span className="text-xs font-bold text-slate-100/90">
+                        Ressenti {secteur.actuel.ressenti}°C
+                      </span>
+                    </div>
+                    <div className="p-2.5 rounded-2xl bg-[#091524]/45 border border-white/15">
+                      <WeatherIcon
+                        icon={secteur.actuel.weather.icon}
+                        label={secteur.actuel.weather.label}
+                        className="w-7 h-7"
+                      />
+                    </div>
                   </div>
-                  <p className="text-sm font-bold text-white mt-1">
+                  <p className="text-sm font-bold text-white mt-1.5">
                     {secteur.actuel.weather.label}
                   </p>
                 </div>
@@ -243,7 +253,7 @@ export default function MeteoSommePage() {
                 </div>
               </article>
 
-              {/* Tuile 2 : Vent & Littoral (#15606B — Pétrole / turquoise) */}
+              {/* Tuile 2 : Vent & Littoral */}
               <article className="rounded-3xl bg-gradient-to-br from-[#1B7785] to-[#15606B] border border-teal-300/35 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
                 <div>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-100 flex items-center gap-1">
@@ -267,7 +277,7 @@ export default function MeteoSommePage() {
                 </div>
               </article>
 
-              {/* Tuile 3 : Créneaux secs du jour (#167D67 — Émeraude douce) */}
+              {/* Tuile 3 : Créneaux secs du jour */}
               <article className="rounded-3xl bg-gradient-to-br from-[#1C987D] to-[#167D67] border border-emerald-200/35 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
                 <div>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-100 flex items-center gap-1">
@@ -301,7 +311,7 @@ export default function MeteoSommePage() {
                 </div>
               </article>
 
-              {/* Tuile 4 : Qualité de l'air & Vigilance (#555C8A — Bleu-violet adouci) */}
+              {/* Tuile 4 : Qualité de l'air & Vigilance */}
               <article className="rounded-3xl bg-gradient-to-br from-[#6770A6] to-[#555C8A] border border-indigo-200/35 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
                 <div>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-100 flex items-center gap-1">
@@ -327,93 +337,4 @@ export default function MeteoSommePage() {
             </section>
 
             {/* Encart Vigilance départementale */}
-            <section className="rounded-3xl bg-gradient-to-r from-[#14293E] via-[#173049] to-[#1E4A5F]/65 border border-[#C8A04A]/35 ring-1 ring-white/10 p-6 shadow-xl space-y-3">
-              <h2 className="font-black text-base text-white flex items-center gap-2">
-                <ShieldAlert className="w-5 h-5 text-[#C8A04A] shrink-0" />
-                <span>Points d&apos;attention dans la Somme</span>
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {data.departement.vigilances.map((v, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-2xl bg-[#091524]/80 border border-white/10 p-4"
-                  >
-                    <p className="text-xs sm:text-sm font-extrabold text-white">{v.titre}</p>
-                    <p className="text-xs text-slate-200/90 mt-1 leading-relaxed">{v.conseil}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Prévisions heure par heure */}
-            <section className="rounded-3xl bg-[#13273B] border border-white/15 ring-1 ring-white/10 p-6 shadow-xl">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="font-black text-base sm:text-lg text-white flex items-center gap-2">
-                  <Sun className="w-5 h-5 text-[#C8A04A]" />
-                  <span>Évolution heure par heure — {secteur.nom}</span>
-                </h2>
-                <span className="text-xs font-semibold text-slate-300">Prochaines 24h</span>
-              </div>
-
-              <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 gap-2.5">
-                {secteur.hourly.slice(0, 16).map((h) => (
-                  <div
-                    key={h.heure}
-                    className="rounded-2xl bg-[#1E4A5F]/45 p-3 text-center border border-white/10"
-                  >
-                    <span className="text-xs font-extrabold text-slate-200 block">{h.heure}</span>
-                    <span className="text-lg font-black text-white block my-1">
-                      {h.temp}°
-                    </span>
-                    <span className="text-[11px] text-slate-100/90 block truncate">
-                      {h.weather.label}
-                    </span>
-                    <span className="text-[11px] font-bold text-[#31C6FF] inline-flex items-center gap-0.5 mt-1">
-                      <Droplets className="w-3 h-3" /> {h.pluieProb}%
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Prévisions sur 7 jours */}
-            <section className="rounded-3xl bg-[#13273B] border border-white/15 ring-1 ring-white/10 p-6 shadow-xl">
-              <h2 className="font-black text-base sm:text-lg text-white mb-4 flex items-center gap-2">
-                <CloudRain className="w-5 h-5 text-[#31C6FF]" />
-                <span>Tendance sur 7 jours — {secteur.nom}</span>
-              </h2>
-
-              <div className="divide-y divide-white/10">
-                {secteur.daily.map((d, idx) => (
-                  <div
-                    key={d.date}
-                    className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm"
-                  >
-                    <div className="w-32 font-extrabold text-white capitalize">
-                      {formatDayFr(d.date, idx)}
-                    </div>
-                    <div className="flex-1 min-w-[130px] text-slate-100 font-semibold">
-                      {d.weather.label}
-                    </div>
-                    <div className="flex items-center gap-4 text-xs font-bold text-slate-200">
-                      <span className="inline-flex items-center gap-1 text-[#31C6FF]">
-                        <Droplets className="w-3.5 h-3.5" /> {d.pluieProb}% ({d.pluieMm} mm)
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-teal-200">
-                        <Wind className="w-3.5 h-3.5" /> {d.rafalesMax} km/h
-                      </span>
-                    </div>
-                    <div className="w-24 text-right font-black">
-                      <span className="text-slate-300 mr-2">{d.tempMin}°</span>
-                      <span className="text-white">{d.tempMax}°</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </>
-        )}
-      </main>
-    </div>
-  );
-}
+            <section className="rounded-3xl bg-gradient-to-r from-[#14293E] via-[#17
