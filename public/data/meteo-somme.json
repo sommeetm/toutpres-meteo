@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-04T22:42:30.397Z",
+  "updatedAt": "2026-12-04T22:51:23.233Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
     "nom": "Somme",
-    "maxRafaleDept": 15,
+    "maxRafaleDept": 16,
     "secteurMaxRafale": "Doullens",
     "minTempDept": 5,
     "maxPluieDept": 0,
@@ -28,8 +28,8 @@
         "temp": 8,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 4,
-        "rafalesKmh": 8,
+        "ventKmh": 3,
+        "rafalesKmh": 6,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -438,8 +438,8 @@
         "temp": 9,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 4,
-        "rafalesKmh": 7,
+        "ventKmh": 5,
+        "rafalesKmh": 8,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -848,7 +848,7 @@
         "temp": 8,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 13,
+        "ventKmh": 12,
         "rafalesKmh": 14,
         "direction": "SE",
         "weather": {
@@ -1258,8 +1258,8 @@
         "temp": 8,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 7,
-        "rafalesKmh": 13,
+        "ventKmh": 6,
+        "rafalesKmh": 10,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -1669,7 +1669,7 @@
         "ressenti": 6,
         "pluieMm": 0,
         "ventKmh": 8,
-        "rafalesKmh": 8,
+        "rafalesKmh": 9,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -2078,9 +2078,9 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 6,
+        "ventKmh": 5,
         "rafalesKmh": 9,
-        "direction": "NE",
+        "direction": "E",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -2488,8 +2488,8 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 5,
-        "rafalesKmh": 12,
+        "ventKmh": 4,
+        "rafalesKmh": 9,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -2896,10 +2896,10 @@
       "littoral": false,
       "actuel": {
         "temp": 7,
-        "ressenti": 5,
+        "ressenti": 4,
         "pluieMm": 0,
-        "ventKmh": 7,
-        "rafalesKmh": 14,
+        "ventKmh": 6,
+        "rafalesKmh": 12,
         "direction": "SE",
         "weather": {
           "label": "Couvert",
@@ -3308,8 +3308,8 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 6,
-        "rafalesKmh": 13,
+        "ventKmh": 5,
+        "rafalesKmh": 10,
         "direction": "SE",
         "weather": {
           "label": "Couvert",
@@ -3718,9 +3718,9 @@
         "temp": 8,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 9,
-        "rafalesKmh": 15,
-        "direction": "NE",
+        "ventKmh": 8,
+        "rafalesKmh": 16,
+        "direction": "E",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
