@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T23:14:03.058Z",
+  "updatedAt": "2026-12-04T23:15:31.440Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
@@ -28,8 +28,8 @@
         "temp": 8,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 3,
-        "rafalesKmh": 5,
+        "ventKmh": 2,
+        "rafalesKmh": 6,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -848,9 +848,9 @@
         "temp": 8,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 11,
-        "rafalesKmh": 10,
-        "direction": "SE",
+        "ventKmh": 9,
+        "rafalesKmh": 9,
+        "direction": "E",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -1256,11 +1256,11 @@
       "littoral": true,
       "actuel": {
         "temp": 8,
-        "ressenti": 6,
+        "ressenti": 7,
         "pluieMm": 0,
         "ventKmh": 4,
-        "rafalesKmh": 10,
-        "direction": "E",
+        "rafalesKmh": 6,
+        "direction": "SE",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -1666,10 +1666,10 @@
       "littoral": true,
       "actuel": {
         "temp": 8,
-        "ressenti": 7,
+        "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 7,
-        "rafalesKmh": 9,
+        "ventKmh": 6,
+        "rafalesKmh": 8,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -2078,8 +2078,8 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 5,
-        "rafalesKmh": 8,
+        "ventKmh": 6,
+        "rafalesKmh": 9,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -2488,7 +2488,7 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 5,
+        "ventKmh": 4,
         "rafalesKmh": 7,
         "direction": "E",
         "weather": {
@@ -2898,8 +2898,8 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 2,
-        "rafalesKmh": 10,
+        "ventKmh": 4,
+        "rafalesKmh": 6,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -3309,8 +3309,8 @@
         "ressenti": 5,
         "pluieMm": 0,
         "ventKmh": 4,
-        "rafalesKmh": 9,
-        "direction": "SE",
+        "rafalesKmh": 5,
+        "direction": "E",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -3719,7 +3719,7 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 8,
+        "ventKmh": 7,
         "rafalesKmh": 15,
         "direction": "E",
         "weather": {
