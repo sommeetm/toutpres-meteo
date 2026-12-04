@@ -21,7 +21,7 @@ export default function MeteoHomePage() {
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E4A5F]/75 border border-[#C8A04A]/45 text-[#F3DFAD] text-[11px] font-extrabold tracking-wide mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E4A5F]/70 border border-[#C8A04A]/45 text-[#F3DFAD] text-[11px] font-extrabold tracking-wide mb-3">
               <CloudSun className="w-3.5 h-3.5 text-[#C8A04A]" /> Service Météo • Tout près !
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
@@ -39,11 +39,11 @@ export default function MeteoHomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link
             href="/somme/"
-            className="group rounded-3xl bg-gradient-to-br from-[#23566E] to-[#1E4A5F] border border-[#31C6FF]/45 ring-1 ring-white/15 p-7 shadow-xl hover:border-[#31C6FF] transition flex flex-col justify-between"
+            className="group rounded-3xl bg-gradient-to-br from-[#275E78] to-[#1E4A5F] border border-[#31C6FF]/45 ring-1 ring-white/15 p-7 shadow-xl hover:border-[#31C6FF] transition flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#167D67]/45 border border-emerald-300/40 text-emerald-100 text-xs font-extrabold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#167D67]/50 border border-emerald-200/40 text-emerald-100 text-xs font-extrabold">
                   Actif • 10 secteurs
                 </span>
                 <span className="text-xs font-bold text-[#E8CE91]">Département 80</span>
@@ -65,20 +65,20 @@ export default function MeteoHomePage() {
             </div>
           </Link>
 
-          <div className="rounded-3xl bg-[#13263A]/85 border border-white/10 p-7 flex flex-col justify-between">
+          <div className="rounded-3xl bg-[#13273B] border border-white/15 ring-1 ring-white/10 p-7 shadow-xl flex flex-col justify-between">
             <div>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#C8A04A]/20 border border-[#C8A04A]/40 text-[#E8CE91] text-xs font-extrabold">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#C8A04A]/20 border border-[#C8A04A]/45 text-[#F3DFAD] text-xs font-extrabold">
                 Prochainement
               </span>
               <h2 className="text-2xl font-black text-white mt-4">
                 Départements voisins
               </h2>
-              <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+              <p className="text-sm text-slate-200/90 mt-2 leading-relaxed">
                 Extension progressive prévue vers l&apos;Oise (60), l&apos;Aisne (02), le
                 Pas-de-Calais (62) et la Seine-Maritime (76).
               </p>
             </div>
-            <p className="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-slate-400">
+            <p className="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-slate-300">
               Architecture multi-départements prête
             </p>
           </div>
