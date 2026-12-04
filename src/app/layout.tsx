@@ -15,25 +15,28 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
-      <body className="min-h-screen flex flex-col bg-[#0B1120] text-slate-100 antialiased">
+      <body className="min-h-screen flex flex-col bg-gradient-to-b from-[#07111F] via-[#091424] to-[#0B1728] text-slate-100 antialiased selection:bg-[#31C6FF]/30 selection:text-white">
         <main className="flex-1">{children}</main>
 
-        <footer className="bg-slate-950 border-t border-slate-800/80 text-slate-300 mt-16 py-10 px-4">
+        <footer className="bg-[#07111F]/95 border-t border-cyan-500/20 text-slate-300 mt-16 py-10 px-4">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
             <div>
               <p className="font-bold text-white text-base">
                 Météo &amp; Conditions locales{" "}
-                <span className="text-sky-400 font-normal">• Tout près !</span>
+                <span className="text-[#31C6FF] font-semibold">• Tout près !</span>
               </p>
-              <p className="text-xs text-slate-400 mt-1.5">
+              <p className="text-xs text-slate-300/80 mt-1.5">
                 Données publiques ouvertes (Météo-France AROME/ARPEGE &amp; Copernicus CAMS) actualisées automatiquement toutes les 3 heures.
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs text-slate-400">
-              <a href="https://toutpres.org/" className="hover:text-white transition">
+            <div className="flex items-center gap-5 text-xs font-semibold text-slate-300">
+              <a href="https://toutpres.org/" className="hover:text-[#31C6FF] transition">
                 Portail Tout près !
               </a>
-              <a href="https://sortirdanslasomme.toutpres.org/" className="hover:text-white transition">
+              <a
+                href="https://sortirdanslasomme.toutpres.org/"
+                className="hover:text-[#C8A04A] transition"
+              >
                 Sortir dans la Somme
               </a>
             </div>
