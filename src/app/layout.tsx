@@ -15,15 +15,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
-      <body className="min-h-screen flex flex-col bg-[#F5F5F7] text-slate-900 antialiased">
+      <body className="min-h-screen flex flex-col bg-[#0B1120] text-slate-100 antialiased">
         <main className="flex-1">{children}</main>
 
-        <footer className="bg-slate-900 text-slate-300 mt-16 py-10 px-4">
+        <footer className="bg-slate-950 border-t border-slate-800/80 text-slate-300 mt-16 py-10 px-4">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
             <div>
               <p className="font-bold text-white text-base">
                 Météo &amp; Conditions locales{" "}
-                <span className="text-sky-300 font-normal">• Tout près !</span>
+                <span className="text-sky-400 font-normal">• Tout près !</span>
               </p>
               <p className="text-xs text-slate-400 mt-1.5">
                 Données publiques ouvertes (Météo-France AROME/ARPEGE &amp; Copernicus CAMS) actualisées automatiquement toutes les 3 heures.
