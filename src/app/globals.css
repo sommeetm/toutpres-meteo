@@ -1,12 +1,1 @@
 @import "tailwindcss";
-
-@theme {
-  --color-petrole-fond: #07111F;
-  --color-petrole-nuit: #0B1728;
-  --color-petrole-meteo: #1E4A5F;
-  --color-petrole-vent: #15606B;
-  --color-emeraude-sec: #167D67;
-  --color-air-iris: #555C8A;
-  --color-cyan-actif: #31C6FF;
-  --color-or-doux: #C8A04A;
-}
