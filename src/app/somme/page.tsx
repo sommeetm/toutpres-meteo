@@ -181,6 +181,38 @@ function computeCreneauxSecs(
   return slots;
 }
 
+function getUpcomingHourly(hourly: HourlyItem[], count = 16): HourlyItem[] {
+  if (!hourly || hourly.length === 0) return [];
+
+  const now = new Date();
+  const nextHour = new Date(now);
+  nextHour.setMinutes(0, 0, 0);
+  nextHour.setHours(nextHour.getHours() + 1);
+
+  const targetMinutes = nextHour.getHours() * 60;
+
+  // Si un élément est déjà à l'heure suivante (cas "Ma position"), on le prend tel quel
+  const firstMatch = String(hourly[0]?.heure || "").match(/^(\d{1,2}):(\d{2})/);
+  if (firstMatch && Number(firstMatch[1]) * 60 === targetMinutes) {
+    return hourly.slice(0, count);
+  }
+
+  const filtered = hourly.filter((item) => {
+    const match = String(item.heure || "").match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return false;
+    const h = Number(match[1]);
+    const m = Number(match[2]);
+    return h * 60 + m >= targetMinutes;
+  });
+
+  if (filtered.length < count) {
+    const remaining = count - filtered.length;
+    return [...filtered, ...hourly.slice(0, remaining)];
+  }
+
+  return filtered.slice(0, count);
+}
+
 async function resolveCityName(lat: number, lon: number): Promise<string> {
   try {
     const res = await fetch(
@@ -219,11 +251,16 @@ async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMete
   const wJson = await weatherRes.json();
   const aJson = airRes.ok ? await airRes.json() : null;
 
-  const nowIso = new Date().toISOString().slice(0, 13);
+  const nextHour = new Date();
+  nextHour.setMinutes(0, 0, 0);
+  nextHour.setHours(nextHour.getHours() + 1);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const nextHourLocalPrefix = `${nextHour.getFullYear()}-${pad(nextHour.getMonth() + 1)}-${pad(nextHour.getDate())}T${pad(nextHour.getHours())}`;
+
   const hTimes: string[] = wJson.hourly?.time ?? [];
   const startIdx = Math.max(
     0,
-    hTimes.findIndex((t) => t.slice(0, 13) >= nowIso)
+    hTimes.findIndex((t) => t.slice(0, 13) >= nextHourLocalPrefix)
   );
 
   const hourly: HourlyItem[] = hTimes.slice(startIdx, startIdx + 24).map((iso, offset) => {
@@ -374,6 +411,8 @@ export default function MeteoSommePage() {
         secteur.daily[0]?.coucherSoleil
       )
     : false;
+
+  const upcomingHourly = secteur ? getUpcomingHourly(secteur.hourly, 16) : [];
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#07111F] via-[#091424] to-[#0B1728] text-slate-100">
@@ -645,9 +684,9 @@ export default function MeteoSommePage() {
               </div>
 
               <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 gap-2.5">
-                {secteur.hourly.slice(0, 16).map((h) => (
+                {upcomingHourly.map((h, idx) => (
                   <div
-                    key={h.heure}
+                    key={`${h.heure}-${idx}`}
                     className="rounded-2xl bg-[#1E4A5F]/45 p-3 text-center border border-white/10 flex flex-col items-center"
                   >
                     <span className="text-xs font-extrabold text-slate-200">{h.heure}</span>
