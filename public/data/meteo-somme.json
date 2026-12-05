@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-04T23:37:59.566Z",
+  "updatedAt": "2026-12-05T01:29:22.154Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
     "nom": "Somme",
-    "maxRafaleDept": 11,
-    "secteurMaxRafale": "Doullens",
+    "maxRafaleDept": 10,
+    "secteurMaxRafale": "Amiens",
     "minTempDept": 4,
-    "maxPluieDept": 0.5,
+    "maxPluieDept": 0.3,
     "vigilances": [
       {
         "niveau": "vert",
@@ -25,23 +25,23 @@
       "lon": 2.2958,
       "littoral": false,
       "actuel": {
-        "temp": 8,
+        "temp": 7,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 4,
-        "rafalesKmh": 8,
-        "direction": "E",
+        "ventKmh": 5,
+        "rafalesKmh": 10,
+        "direction": "SE",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 36,
+        "aqi": 38,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 14,
-        "pm25": 13
+        "pm10": 16,
+        "pm25": 14
       },
       "creneauxSecs": [
         "07:00 – 22:00"
@@ -60,7 +60,7 @@
         },
         {
           "heure": "01:00",
-          "temp": 8,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 9,
@@ -71,13 +71,13 @@
         },
         {
           "heure": "02:00",
-          "temp": 8,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 10,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -85,7 +85,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 8,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -93,13 +93,13 @@
         },
         {
           "heure": "04:00",
-          "temp": 7,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 6,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         },
         {
@@ -109,8 +109,8 @@
           "pluieMm": 0,
           "rafales": 12,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         },
         {
@@ -126,7 +126,7 @@
         },
         {
           "heure": "07:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 13,
@@ -151,7 +151,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -162,7 +162,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -173,7 +173,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -181,10 +181,10 @@
         },
         {
           "heure": "12:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -195,7 +195,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -206,7 +206,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 14,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -217,7 +217,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 17,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -225,10 +225,10 @@
         },
         {
           "heure": "16:00",
-          "temp": 7,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 18,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -236,10 +236,10 @@
         },
         {
           "heure": "17:00",
-          "temp": 7,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 14,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -250,7 +250,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 17,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -261,7 +261,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 15,
+          "rafales": 18,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -272,7 +272,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 21,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -283,7 +283,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 17,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -291,10 +291,10 @@
         },
         {
           "heure": "22:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 20,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -305,7 +305,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 22,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -323,8 +323,8 @@
           "tempMax": 8,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 10,
-          "rafalesMax": 20,
+          "ventMax": 9,
+          "rafalesMax": 22,
           "uvMax": 0,
           "leverSoleil": "08:32",
           "coucherSoleil": "16:50"
@@ -337,10 +337,10 @@
           },
           "tempMin": 3,
           "tempMax": 6,
-          "pluieMm": 0.1,
+          "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 16,
-          "rafalesMax": 31,
+          "ventMax": 15,
+          "rafalesMax": 27,
           "uvMax": 0,
           "leverSoleil": "08:33",
           "coucherSoleil": "16:50"
@@ -435,23 +435,23 @@
       "lon": 1.8358,
       "littoral": false,
       "actuel": {
-        "temp": 9,
+        "temp": 8,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 4,
-        "rafalesKmh": 9,
-        "direction": "SE",
+        "ventKmh": 3,
+        "rafalesKmh": 5,
+        "direction": "S",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 42,
-        "niveau": "Moyen",
-        "couleur": "amber",
-        "pm10": 21,
-        "pm25": 18
+        "aqi": 35,
+        "niveau": "Correct",
+        "couleur": "teal",
+        "pm10": 14,
+        "pm25": 12
       },
       "creneauxSecs": [
         "07:00 – 22:00"
@@ -470,7 +470,7 @@
         },
         {
           "heure": "01:00",
-          "temp": 9,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 6,
@@ -484,7 +484,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 5,
+          "rafales": 4,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -495,7 +495,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 4,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -506,7 +506,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 6,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -517,7 +517,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -536,6 +536,17 @@
         },
         {
           "heure": "07:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 11,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "08:00",
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
@@ -546,22 +557,11 @@
           }
         },
         {
-          "heure": "08:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 14,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
           "heure": "09:00",
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 15,
+          "rafales": 18,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -572,7 +572,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 18,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -583,28 +583,6 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "12:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 17,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "13:00",
-          "temp": 8,
-          "pluieProb": 0,
-          "pluieMm": 0,
           "rafales": 14,
           "weather": {
             "label": "Couvert",
@@ -612,8 +590,30 @@
           }
         },
         {
-          "heure": "14:00",
+          "heure": "12:00",
+          "temp": 8,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 12,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "13:00",
           "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 13,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "14:00",
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 9,
@@ -624,10 +624,10 @@
         },
         {
           "heure": "15:00",
-          "temp": 7,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -646,10 +646,10 @@
         },
         {
           "heure": "17:00",
-          "temp": 7,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -657,10 +657,10 @@
         },
         {
           "heure": "18:00",
-          "temp": 7,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -682,7 +682,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -693,7 +693,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 21,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -704,7 +704,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 25,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -712,10 +712,10 @@
         },
         {
           "heure": "23:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 21,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -729,12 +729,12 @@
             "label": "Couvert",
             "icon": "cloud"
           },
-          "tempMin": 7,
+          "tempMin": 6,
           "tempMax": 9,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 9,
-          "rafalesMax": 17,
+          "ventMax": 12,
+          "rafalesMax": 25,
           "uvMax": 0,
           "leverSoleil": "08:34",
           "coucherSoleil": "16:51"
@@ -746,11 +746,11 @@
             "icon": "cloud"
           },
           "tempMin": 4,
-          "tempMax": 7,
+          "tempMax": 6,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 17,
-          "rafalesMax": 32,
+          "ventMax": 15,
+          "rafalesMax": 27,
           "uvMax": 0,
           "leverSoleil": "08:36",
           "coucherSoleil": "16:51"
@@ -848,7 +848,7 @@
         "temp": 8,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 6,
+        "ventKmh": 8,
         "rafalesKmh": 6,
         "direction": "NE",
         "weather": {
@@ -857,11 +857,11 @@
         }
       },
       "air": {
-        "aqi": 43,
-        "niveau": "Moyen",
-        "couleur": "amber",
-        "pm10": 24,
-        "pm25": 20
+        "aqi": 33,
+        "niveau": "Correct",
+        "couleur": "teal",
+        "pm10": 13,
+        "pm25": 12
       },
       "creneauxSecs": [
         "07:00 – 22:00"
@@ -874,8 +874,8 @@
           "pluieMm": 0,
           "rafales": 10,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -905,7 +905,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 5,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -913,7 +913,7 @@
         },
         {
           "heure": "04:00",
-          "temp": 8,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 9,
@@ -927,7 +927,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -949,7 +949,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -960,7 +960,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -971,7 +971,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 19,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -982,10 +982,10 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 22,
+          "rafales": 14,
           "weather": {
-            "label": "Éclaircies",
-            "icon": "partly-cloudy"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         },
         {
@@ -993,7 +993,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1004,7 +1004,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 19,
+          "rafales": 13,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1015,7 +1015,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1023,10 +1023,10 @@
         },
         {
           "heure": "14:00",
-          "temp": 7,
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1037,7 +1037,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1059,7 +1059,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1070,7 +1070,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1081,7 +1081,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 15,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1092,7 +1092,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 18,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1103,7 +1103,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
+          "rafales": 20,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1114,7 +1114,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
+          "rafales": 27,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1122,10 +1122,10 @@
         },
         {
           "heure": "23:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 25,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1136,15 +1136,15 @@
         {
           "date": "2026-12-05",
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           },
-          "tempMin": 7,
+          "tempMin": 6,
           "tempMax": 8,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 13,
-          "rafalesMax": 22,
+          "ventMax": 15,
+          "rafalesMax": 27,
           "uvMax": 0,
           "leverSoleil": "08:36",
           "coucherSoleil": "16:51"
@@ -1155,12 +1155,12 @@
             "label": "Couvert",
             "icon": "cloud"
           },
-          "tempMin": 4,
-          "tempMax": 7,
+          "tempMin": 3,
+          "tempMax": 6,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 21,
-          "rafalesMax": 33,
+          "ventMax": 20,
+          "rafalesMax": 31,
           "uvMax": 0,
           "leverSoleil": "08:37",
           "coucherSoleil": "16:51"
@@ -1256,22 +1256,22 @@
       "littoral": true,
       "actuel": {
         "temp": 8,
-        "ressenti": 7,
+        "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 3,
-        "rafalesKmh": 5,
-        "direction": "S",
+        "ventKmh": 7,
+        "rafalesKmh": 10,
+        "direction": "E",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 44,
-        "niveau": "Moyen",
-        "couleur": "amber",
-        "pm10": 25,
-        "pm25": 22
+        "aqi": 39,
+        "niveau": "Correct",
+        "couleur": "teal",
+        "pm10": 17,
+        "pm25": 15
       },
       "creneauxSecs": [
         "07:00 – 22:00"
@@ -1304,7 +1304,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1326,7 +1326,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1334,7 +1334,7 @@
         },
         {
           "heure": "05:00",
-          "temp": 8,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 10,
@@ -1345,116 +1345,6 @@
         },
         {
           "heure": "06:00",
-          "temp": 8,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 11,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "07:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 13,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "08:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 15,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "09:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 16,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "10:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 18,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "11:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 17,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "12:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 18,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "13:00",
-          "temp": 8,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 13,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "14:00",
-          "temp": 8,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 11,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "15:00",
-          "temp": 8,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 13,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "16:00",
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
@@ -1465,8 +1355,85 @@
           }
         },
         {
-          "heure": "17:00",
+          "heure": "07:00",
           "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 10,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "08:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 10,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "09:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 10,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "10:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 11,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "11:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 13,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "12:00",
+          "temp": 8,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 13,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "13:00",
+          "temp": 8,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 6,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "14:00",
+          "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 7,
@@ -1476,51 +1443,7 @@
           }
         },
         {
-          "heure": "18:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 4,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "19:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 7,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "20:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 8,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "21:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 8,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "22:00",
+          "heure": "15:00",
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
@@ -1531,11 +1454,88 @@
           }
         },
         {
+          "heure": "16:00",
+          "temp": 8,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 11,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "17:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 5,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "18:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 7,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "19:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 9,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "20:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 15,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "21:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 24,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "22:00",
+          "temp": 6,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 24,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
           "heure": "23:00",
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 25,
+          "rafales": 23,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1554,7 +1554,7 @@
           "pluieMm": 0,
           "pluieProb": 0,
           "ventMax": 16,
-          "rafalesMax": 25,
+          "rafalesMax": 24,
           "uvMax": 0,
           "leverSoleil": "08:36",
           "coucherSoleil": "16:51"
@@ -1565,12 +1565,12 @@
             "label": "Couvert",
             "icon": "cloud"
           },
-          "tempMin": 4,
-          "tempMax": 7,
+          "tempMin": 3,
+          "tempMax": 6,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 23,
-          "rafalesMax": 36,
+          "ventMax": 20,
+          "rafalesMax": 32,
           "uvMax": 0,
           "leverSoleil": "08:37",
           "coucherSoleil": "16:51"
@@ -1668,8 +1668,8 @@
         "temp": 8,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 5,
-        "rafalesKmh": 7,
+        "ventKmh": 4,
+        "rafalesKmh": 5,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -1677,11 +1677,11 @@
         }
       },
       "air": {
-        "aqi": 41,
-        "niveau": "Moyen",
-        "couleur": "amber",
-        "pm10": 20,
-        "pm25": 17
+        "aqi": 32,
+        "niveau": "Correct",
+        "couleur": "teal",
+        "pm10": 12,
+        "pm25": 11
       },
       "creneauxSecs": [
         "07:00 – 22:00"
@@ -1714,7 +1714,7 @@
           "temp": 8,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 7,
+          "rafales": 5,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1725,7 +1725,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1736,7 +1736,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 7,
+          "rafales": 6,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1747,7 +1747,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 6,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1758,7 +1758,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1769,7 +1769,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1791,7 +1791,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1802,7 +1802,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 15,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1810,10 +1810,10 @@
         },
         {
           "heure": "11:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 19,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1824,7 +1824,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 14,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1832,10 +1832,10 @@
         },
         {
           "heure": "13:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1846,7 +1846,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 15,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1868,7 +1868,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1879,7 +1879,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1890,17 +1890,6 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "19:00",
-          "temp": 6,
-          "pluieProb": 0,
-          "pluieMm": 0,
           "rafales": 7,
           "weather": {
             "label": "Couvert",
@@ -1908,11 +1897,22 @@
           }
         },
         {
-          "heure": "20:00",
-          "temp": 6,
+          "heure": "19:00",
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 9,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "20:00",
+          "temp": 7,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1923,7 +1923,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 19,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1934,7 +1934,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 23,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1945,7 +1945,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
+          "rafales": 25,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1963,8 +1963,8 @@
           "tempMax": 8,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 11,
-          "rafalesMax": 18,
+          "ventMax": 15,
+          "rafalesMax": 25,
           "uvMax": 0,
           "leverSoleil": "08:35",
           "coucherSoleil": "16:52"
@@ -1972,15 +1972,15 @@
         {
           "date": "2026-12-06",
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           },
           "tempMin": 3,
           "tempMax": 6,
-          "pluieMm": 0.1,
+          "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 20,
-          "rafalesMax": 32,
+          "ventMax": 18,
+          "rafalesMax": 30,
           "uvMax": 0,
           "leverSoleil": "08:37",
           "coucherSoleil": "16:52"
@@ -2075,23 +2075,23 @@
       "lon": 2.6525,
       "littoral": false,
       "actuel": {
-        "temp": 7,
+        "temp": 6,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 6,
-        "rafalesKmh": 10,
-        "direction": "E",
+        "ventKmh": 5,
+        "rafalesKmh": 8,
+        "direction": "NE",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 40,
-        "niveau": "Correct",
-        "couleur": "teal",
-        "pm10": 17,
-        "pm25": 15
+        "aqi": 42,
+        "niveau": "Moyen",
+        "couleur": "amber",
+        "pm10": 20,
+        "pm25": 18
       },
       "creneauxSecs": [
         "07:00 – 22:00"
@@ -2124,7 +2124,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 5,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2135,7 +2135,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 5,
+          "rafales": 4,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2143,10 +2143,10 @@
         },
         {
           "heure": "04:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2179,7 +2179,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2190,7 +2190,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 13,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2201,7 +2201,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 8,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2209,7 +2209,7 @@
         },
         {
           "heure": "10:00",
-          "temp": 6,
+          "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 8,
@@ -2234,7 +2234,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2256,7 +2256,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2264,10 +2264,10 @@
         },
         {
           "heure": "15:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2275,10 +2275,10 @@
         },
         {
           "heure": "16:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2286,13 +2286,13 @@
         },
         {
           "heure": "17:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
-          "pluieMm": 0,
+          "pluieMm": 0.1,
           "rafales": 14,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -2300,7 +2300,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
+          "rafales": 13,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2311,7 +2311,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
+          "rafales": 15,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2322,7 +2322,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 19,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2333,7 +2333,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 22,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2341,7 +2341,7 @@
         },
         {
           "heure": "22:00",
-          "temp": 5,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 21,
@@ -2366,15 +2366,15 @@
         {
           "date": "2026-12-05",
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           },
           "tempMin": 5,
           "tempMax": 7,
-          "pluieMm": 0,
+          "pluieMm": 0.1,
           "pluieProb": 0,
-          "ventMax": 11,
-          "rafalesMax": 21,
+          "ventMax": 13,
+          "rafalesMax": 22,
           "uvMax": 0,
           "leverSoleil": "08:31",
           "coucherSoleil": "16:48"
@@ -2390,7 +2390,7 @@
           "pluieMm": 0,
           "pluieProb": 0,
           "ventMax": 17,
-          "rafalesMax": 32,
+          "rafalesMax": 35,
           "uvMax": 0,
           "leverSoleil": "08:32",
           "coucherSoleil": "16:48"
@@ -2489,8 +2489,8 @@
         "ressenti": 5,
         "pluieMm": 0,
         "ventKmh": 4,
-        "rafalesKmh": 9,
-        "direction": "E",
+        "rafalesKmh": 6,
+        "direction": "SE",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -2500,7 +2500,7 @@
         "aqi": 41,
         "niveau": "Moyen",
         "couleur": "amber",
-        "pm10": 20,
+        "pm10": 21,
         "pm25": 18
       },
       "creneauxSecs": [
@@ -2534,7 +2534,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 5,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2542,28 +2542,6 @@
         },
         {
           "heure": "03:00",
-          "temp": 7,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 14,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "04:00",
-          "temp": 6,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 11,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "05:00",
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
@@ -2574,62 +2552,7 @@
           }
         },
         {
-          "heure": "06:00",
-          "temp": 6,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 7,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "07:00",
-          "temp": 6,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 12,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "08:00",
-          "temp": 5,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 12,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "09:00",
-          "temp": 5,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 9,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "10:00",
-          "temp": 6,
-          "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 9,
-          "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
-          }
-        },
-        {
-          "heure": "11:00",
+          "heure": "04:00",
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
@@ -2640,11 +2563,88 @@
           }
         },
         {
-          "heure": "12:00",
-          "temp": 7,
+          "heure": "05:00",
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 11,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "06:00",
+          "temp": 6,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 9,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "07:00",
+          "temp": 5,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 10,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "08:00",
+          "temp": 5,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 7,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "09:00",
+          "temp": 5,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 8,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "10:00",
+          "temp": 6,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 10,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "11:00",
+          "temp": 6,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 7,
+          "weather": {
+            "label": "Couvert",
+            "icon": "cloud"
+          }
+        },
+        {
+          "heure": "12:00",
+          "temp": 6,
+          "pluieProb": 0,
+          "pluieMm": 0,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2652,10 +2652,10 @@
         },
         {
           "heure": "13:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 8,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2663,10 +2663,10 @@
         },
         {
           "heure": "14:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2674,10 +2674,10 @@
         },
         {
           "heure": "15:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2685,10 +2685,10 @@
         },
         {
           "heure": "16:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2699,7 +2699,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 6,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2710,7 +2710,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 8,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2720,22 +2720,22 @@
           "heure": "19:00",
           "temp": 6,
           "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 11,
+          "pluieMm": 0.1,
+          "rafales": 8,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
           "heure": "20:00",
           "temp": 6,
           "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 12,
+          "pluieMm": 0.1,
+          "rafales": 10,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -2743,7 +2743,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 15,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2754,7 +2754,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 19,
+          "rafales": 21,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2765,7 +2765,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 19,
+          "rafales": 21,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2776,15 +2776,15 @@
         {
           "date": "2026-12-05",
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           },
           "tempMin": 5,
           "tempMax": 7,
-          "pluieMm": 0,
+          "pluieMm": 0.2,
           "pluieProb": 0,
-          "ventMax": 10,
-          "rafalesMax": 19,
+          "ventMax": 12,
+          "rafalesMax": 21,
           "uvMax": 0,
           "leverSoleil": "08:29",
           "coucherSoleil": "16:47"
@@ -2795,12 +2795,12 @@
             "label": "Couvert",
             "icon": "cloud"
           },
-          "tempMin": 2,
+          "tempMin": 1,
           "tempMax": 5,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 16,
-          "rafalesMax": 32,
+          "ventMax": 18,
+          "rafalesMax": 33,
           "uvMax": 0,
           "leverSoleil": "08:30",
           "coucherSoleil": "16:47"
@@ -2815,8 +2815,8 @@
           "tempMax": 3,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 15,
-          "rafalesMax": 24,
+          "ventMax": 14,
+          "rafalesMax": 21,
           "uvMax": 0,
           "leverSoleil": "08:31",
           "coucherSoleil": "16:47"
@@ -2895,8 +2895,8 @@
       "lon": 2.7908,
       "littoral": false,
       "actuel": {
-        "temp": 7,
-        "ressenti": 5,
+        "temp": 6,
+        "ressenti": 4,
         "pluieMm": 0,
         "ventKmh": 4,
         "rafalesKmh": 6,
@@ -2907,10 +2907,10 @@
         }
       },
       "air": {
-        "aqi": 41,
+        "aqi": 42,
         "niveau": "Moyen",
         "couleur": "amber",
-        "pm10": 21,
+        "pm10": 23,
         "pm25": 18
       },
       "creneauxSecs": [
@@ -2930,7 +2930,7 @@
         },
         {
           "heure": "01:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 6,
@@ -2944,7 +2944,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 6,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2955,7 +2955,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2966,7 +2966,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 14,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2977,7 +2977,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2988,7 +2988,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2999,7 +2999,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3007,10 +3007,10 @@
         },
         {
           "heure": "08:00",
-          "temp": 5,
+          "temp": 4,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3018,10 +3018,10 @@
         },
         {
           "heure": "09:00",
-          "temp": 5,
+          "temp": 4,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 6,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3032,7 +3032,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3043,7 +3043,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3051,7 +3051,7 @@
         },
         {
           "heure": "12:00",
-          "temp": 5,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 9,
@@ -3065,7 +3065,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3076,7 +3076,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 14,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3098,7 +3098,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 14,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3109,7 +3109,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3120,7 +3120,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 15,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3131,7 +3131,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0.1,
-          "rafales": 18,
+          "rafales": 10,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -3141,22 +3141,22 @@
           "heure": "20:00",
           "temp": 5,
           "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 19,
+          "pluieMm": 0.1,
+          "rafales": 11,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
           "heure": "21:00",
           "temp": 5,
           "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 16,
+          "pluieMm": 0.1,
+          "rafales": 13,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -3164,7 +3164,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 16,
+          "rafales": 20,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3189,12 +3189,12 @@
             "label": "Bruine",
             "icon": "drizzle"
           },
-          "tempMin": 5,
+          "tempMin": 4,
           "tempMax": 7,
-          "pluieMm": 0.1,
+          "pluieMm": 0.3,
           "pluieProb": 0,
           "ventMax": 11,
-          "rafalesMax": 19,
+          "rafalesMax": 20,
           "uvMax": 0,
           "leverSoleil": "08:29",
           "coucherSoleil": "16:49"
@@ -3202,15 +3202,15 @@
         {
           "date": "2026-12-06",
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           },
           "tempMin": 0,
           "tempMax": 5,
-          "pluieMm": 0.2,
+          "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 19,
-          "rafalesMax": 35,
+          "ventMax": 17,
+          "rafalesMax": 32,
           "uvMax": 0,
           "leverSoleil": "08:30",
           "coucherSoleil": "16:49"
@@ -3225,8 +3225,8 @@
           "tempMax": 4,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 14,
-          "rafalesMax": 22,
+          "ventMax": 13,
+          "rafalesMax": 20,
           "uvMax": 0,
           "leverSoleil": "08:31",
           "coucherSoleil": "16:48"
@@ -3306,11 +3306,11 @@
       "littoral": false,
       "actuel": {
         "temp": 7,
-        "ressenti": 5,
+        "ressenti": 4,
         "pluieMm": 0,
-        "ventKmh": 4,
-        "rafalesKmh": 6,
-        "direction": "E",
+        "ventKmh": 6,
+        "rafalesKmh": 8,
+        "direction": "SE",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -3320,12 +3320,11 @@
         "aqi": 41,
         "niveau": "Moyen",
         "couleur": "amber",
-        "pm10": 18,
-        "pm25": 16
+        "pm10": 21,
+        "pm25": 18
       },
       "creneauxSecs": [
-        "07:00 – 19:00",
-        "20:00 – 22:00"
+        "07:00 – 22:00"
       ],
       "hourly": [
         {
@@ -3355,7 +3354,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3363,10 +3362,10 @@
         },
         {
           "heure": "03:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3377,7 +3376,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 15,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3388,7 +3387,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 14,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3399,7 +3398,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 17,
+          "rafales": 18,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3407,10 +3406,10 @@
         },
         {
           "heure": "07:00",
-          "temp": 5,
+          "temp": 4,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 18,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3421,7 +3420,7 @@
           "temp": 4,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 15,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3432,7 +3431,7 @@
           "temp": 4,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3440,10 +3439,10 @@
         },
         {
           "heure": "10:00",
-          "temp": 5,
+          "temp": 4,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 6,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3454,7 +3453,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 8,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3465,7 +3464,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3473,10 +3472,10 @@
         },
         {
           "heure": "13:00",
-          "temp": 5,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 8,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3487,7 +3486,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3498,7 +3497,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3520,7 +3519,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3530,19 +3529,19 @@
           "heure": "18:00",
           "temp": 6,
           "pluieProb": 0,
-          "pluieMm": 0,
-          "rafales": 13,
+          "pluieMm": 0.1,
+          "rafales": 7,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
           "heure": "19:00",
-          "temp": 6,
+          "temp": 5,
           "pluieProb": 0,
-          "pluieMm": 0.2,
-          "rafales": 13,
+          "pluieMm": 0.1,
+          "rafales": 8,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -3550,24 +3549,24 @@
         },
         {
           "heure": "20:00",
-          "temp": 5,
+          "temp": 6,
           "pluieProb": 0,
-          "pluieMm": 0.1,
-          "rafales": 14,
+          "pluieMm": 0,
+          "rafales": 17,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         },
         {
           "heure": "21:00",
           "temp": 5,
           "pluieProb": 0,
-          "pluieMm": 0.1,
-          "rafales": 16,
+          "pluieMm": 0,
+          "rafales": 15,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         },
         {
@@ -3586,7 +3585,7 @@
           "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0.1,
-          "rafales": 17,
+          "rafales": 16,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -3602,9 +3601,9 @@
           },
           "tempMin": 4,
           "tempMax": 7,
-          "pluieMm": 0.5,
+          "pluieMm": 0.3,
           "pluieProb": 0,
-          "ventMax": 11,
+          "ventMax": 9,
           "rafalesMax": 18,
           "uvMax": 0,
           "leverSoleil": "08:29",
@@ -3618,10 +3617,10 @@
           },
           "tempMin": 0,
           "tempMax": 5,
-          "pluieMm": 0.3,
+          "pluieMm": 0.1,
           "pluieProb": 0,
-          "ventMax": 17,
-          "rafalesMax": 31,
+          "ventMax": 19,
+          "rafalesMax": 33,
           "uvMax": 0,
           "leverSoleil": "08:31",
           "coucherSoleil": "16:50"
@@ -3636,8 +3635,8 @@
           "tempMax": 4,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 14,
-          "rafalesMax": 23,
+          "ventMax": 13,
+          "rafalesMax": 21,
           "uvMax": 0,
           "leverSoleil": "08:32",
           "coucherSoleil": "16:49"
@@ -3719,8 +3718,8 @@
         "temp": 7,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 5,
-        "rafalesKmh": 11,
+        "ventKmh": 4,
+        "rafalesKmh": 8,
         "direction": "E",
         "weather": {
           "label": "Couvert",
@@ -3728,11 +3727,11 @@
         }
       },
       "air": {
-        "aqi": 40,
+        "aqi": 37,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 17,
-        "pm25": 15
+        "pm10": 15,
+        "pm25": 14
       },
       "creneauxSecs": [
         "07:00 – 22:00"
@@ -3765,7 +3764,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 9,
+          "rafales": 8,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3776,7 +3775,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 5,
+          "rafales": 3,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3798,7 +3797,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3806,10 +3805,10 @@
         },
         {
           "heure": "06:00",
-          "temp": 6,
+          "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3820,7 +3819,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 13,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3831,7 +3830,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 10,
+          "rafales": 11,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3842,7 +3841,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3853,7 +3852,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3864,7 +3863,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 7,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3875,7 +3874,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 9,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3886,7 +3885,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 8,
+          "rafales": 10,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3908,7 +3907,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 11,
+          "rafales": 12,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3919,7 +3918,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 12,
+          "rafales": 13,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3930,7 +3929,7 @@
           "temp": 7,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3941,7 +3940,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3952,7 +3951,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 14,
+          "rafales": 17,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3963,7 +3962,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 13,
+          "rafales": 15,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3974,7 +3973,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 21,
+          "rafales": 16,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3985,7 +3984,7 @@
           "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 22,
+          "rafales": 21,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3993,13 +3992,13 @@
         },
         {
           "heure": "23:00",
-          "temp": 6,
+          "temp": 5,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 21,
+          "rafales": 18,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         }
       ],
@@ -4007,15 +4006,15 @@
         {
           "date": "2026-12-05",
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           },
           "tempMin": 5,
           "tempMax": 7,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 12,
-          "rafalesMax": 22,
+          "ventMax": 10,
+          "rafalesMax": 21,
           "uvMax": 0,
           "leverSoleil": "08:33",
           "coucherSoleil": "16:49"
@@ -4030,8 +4029,8 @@
           "tempMax": 5,
           "pluieMm": 0,
           "pluieProb": 0,
-          "ventMax": 19,
-          "rafalesMax": 36,
+          "ventMax": 18,
+          "rafalesMax": 33,
           "uvMax": 0,
           "leverSoleil": "08:34",
           "coucherSoleil": "16:48"
