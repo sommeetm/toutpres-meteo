@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={`${nunito.variable} ${inter.variable}`}>
       {/* pb-24 : laisse la place à la barre d'onglets fixe */}
-      <body className="min-h-screen bg-sable pb-24 font-sans text-body text-ink antialiased">
+      <body className="min-h-screen bg-nuit pb-24 font-sans text-body text-nuit-ink antialiased">
         {children}
       </body>
     </html>
