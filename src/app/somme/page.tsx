@@ -605,10 +605,11 @@ export default function MeteoSommePage() {
               </article>
 
               {/* Carte Créneaux secs */}
-              <article className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card flex flex-col justify-between">
+              {/* Carte Créneaux secs (fond vert de la maquette) */}
+              <article className="rounded-card bg-[#167D67] border border-white/15 p-6 shadow-card flex flex-col justify-between text-white">
                 <div>
-                  <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-nuit-accent shrink-0" aria-hidden />
+                  <h2 className="font-display text-h2 font-bold text-white flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-white shrink-0" aria-hidden />
                     <span>Créneaux secs (7h – 22h)</span>
                   </h2>
                   {secteur.creneauxSecs.length > 0 ? (
@@ -616,23 +617,23 @@ export default function MeteoSommePage() {
                       {secteur.creneauxSecs.map((slot) => (
                         <span
                           key={slot}
-                          className="px-3 py-1.5 rounded-full bg-nuit border border-white/15 text-nuit-ink text-small font-display font-bold"
+                          className="px-3 py-1.5 rounded-full bg-[#0C4639] border border-white/20 text-white text-small font-display font-bold"
                         >
                           {slot}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <p className="mt-3 text-body font-semibold text-nuit-soft">
+                    <p className="mt-3 text-body font-semibold text-white/90">
                       Temps humide dominant aujourd&apos;hui sur ce secteur.
                     </p>
                   )}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/15">
+                <div className="mt-5 pt-4 border-t border-white/20">
                   <a
                     href="https://sortirdanslasomme.toutpres.org/plan-b-meteo/"
-                    className={`min-h-11 inline-flex items-center gap-1.5 text-small font-display font-bold text-nuit-accent hover:underline ${focusNuitClass}`}
+                    className={`min-h-11 inline-flex items-center gap-1.5 text-small font-display font-bold text-white hover:underline ${focusNuitClass}`}
                   >
                     Idées de sorties adaptées <ArrowUpRight className="w-4 h-4" aria-hidden />
                   </a>
