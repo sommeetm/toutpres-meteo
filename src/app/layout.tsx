@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Nunito, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -12,6 +13,15 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
 });
+
+export const metadata: Metadata = {
+  title: {
+    default: "Tout près ! dans la Somme",
+    template: "%s • Tout près ! dans la Somme",
+  },
+  description:
+    "Les services utiles et sorties locales dans la Somme, propulsés par Tout près !",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
