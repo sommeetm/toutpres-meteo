@@ -10,12 +10,14 @@ import {
   Droplets,
   LocateFixed,
   MapPin,
+  Search,
   ShieldAlert,
   Sparkles,
   Sun,
   Sunrise,
   Sunset,
   Wind,
+  X,
 } from "lucide-react";
 import { WeatherIcon } from "@/components/WeatherIcon";
 import BottomNav from "@/components/BottomNav";
@@ -89,7 +91,18 @@ interface MeteoSommePayload {
   secteurs: SecteurMeteo[];
 }
 
+interface CommuneSuggestion {
+  id: number;
+  name: string;
+  admin1?: string;
+  admin2?: string;
+  postcode?: string;
+  latitude: number;
+  longitude: number;
+}
+
 const GEO_ID = "ma-position";
+const SEARCH_ID = "commune-recherche";
 
 function formatDayFr(isoDate: string, idx: number): string {
   if (idx === 0) return "Aujourd'hui";
@@ -191,7 +204,7 @@ function getUpcomingHourly(hourly: HourlyItem[], count = 16): HourlyItem[] {
 
   const targetMinutes = nextHour.getHours() * 60;
 
-  // Si un élément est déjà à l'heure suivante (cas "Ma position"), on le prend tel quel
+  // Si un élément est déjà à l'heure suivante (cas "Ma position" ou commune recherchée), on le prend tel quel
   const firstMatch = String(hourly[0]?.heure || "").match(/^(\d{1,2}):(\d{2})/);
   if (firstMatch && Number(firstMatch[1]) * 60 === targetMinutes) {
     return hourly.slice(0, count);
@@ -233,19 +246,24 @@ async function resolveCityName(lat: number, lon: number): Promise<string> {
   }
 }
 
-async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMeteo> {
-  const [weatherRes, airRes, cityName] = await Promise.all([
+async function fetchWeatherAtCoords(
+  id: string,
+  nom: string,
+  zone: string,
+  lat: number,
+  lon: number
+): Promise<SecteurMeteo> {
+  const [weatherRes, airRes] = await Promise.all([
     fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=7`
     ),
     fetch(
       `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5`
     ),
-    resolveCityName(lat, lon),
   ]);
 
   if (!weatherRes.ok) {
-    throw new Error("Impossible de récupérer la météo à votre position.");
+    throw new Error("Impossible de récupérer la météo pour ce lieu.");
   }
 
   const wJson = await weatherRes.json();
@@ -299,9 +317,9 @@ async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMete
   const windDeg = wJson.current?.wind_direction_10m ?? 0;
 
   return {
-    id: GEO_ID,
-    nom: cityName,
-    zone: `Géolocalisation (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
+    id,
+    nom,
+    zone,
     littoral: false,
     actuel: {
       temp: Math.round(wJson.current?.temperature_2m ?? 0),
@@ -329,6 +347,46 @@ async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMete
   };
 }
 
+async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMeteo> {
+  const cityName = await resolveCityName(lat, lon);
+  return fetchWeatherAtCoords(
+    GEO_ID,
+    cityName,
+    `Géolocalisation (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
+    lat,
+    lon
+  );
+}
+
+async function searchCommunesFr(query: string): Promise<CommuneSuggestion[]> {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+
+  const res = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+      trimmed
+    )}&count=6&language=fr&countryCode=FR`
+  );
+  if (!res.ok) return [];
+  const json = await res.json();
+  const list: CommuneSuggestion[] = Array.isArray(json?.results) ? json.results : [];
+
+  // Prioriser la Somme (admin2 contient "Somme") si plusieurs communes portent le même nom
+  return [...list].sort((a, b) => {
+    const aSomme = String(a.admin2 || "").toLowerCase().includes("somme") ? 0 : 1;
+    const bSomme = String(b.admin2 || "").toLowerCase().includes("somme") ? 0 : 1;
+    return aSomme - bSomme;
+  });
+}
+
+function formatSuggestionMeta(item: CommuneSuggestion): string {
+  const parts: string[] = [];
+  if (item.admin2) parts.push(item.admin2);
+  else if (item.admin1) parts.push(item.admin1);
+  if (item.postcode) parts.push(item.postcode);
+  return parts.join(" • ") || "France";
+}
+
 const focusNuitClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nuit-accent";
 
@@ -338,6 +396,15 @@ export default function MeteoSommePage() {
   const [geoSecteur, setGeoSecteur] = useState<SecteurMeteo | null>(null);
   const [geoLoading, setGeoLoading] = useState<boolean>(false);
   const [geoError, setGeoError] = useState<string | null>(null);
+
+  const [cityQuery, setCityQuery] = useState<string>("");
+  const [suggestions, setSuggestions] = useState<CommuneSuggestion[]>([]);
+  const [searchOpen, setSearchOpen] = useState<boolean>(false);
+  const [searchLoading, setSearchLoading] = useState<boolean>(false);
+  const [cityLoading, setCityLoading] = useState<boolean>(false);
+  const [cityError, setCityError] = useState<string | null>(null);
+  const [searchedSecteur, setSearchedSecteur] = useState<SecteurMeteo | null>(null);
+
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -349,6 +416,108 @@ export default function MeteoSommePage() {
       .then((json: MeteoSommePayload) => setData(json))
       .catch((e) => setError(e.message));
   }, []);
+
+  useEffect(() => {
+    const q = cityQuery.trim();
+    if (q.length < 2) {
+      setSuggestions([]);
+      setSearchLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setSearchLoading(true);
+    setCityError(null);
+
+    const timer = setTimeout(async () => {
+      try {
+        const results = await searchCommunesFr(q);
+        if (!cancelled) {
+          setSuggestions(results);
+          setSearchOpen(true);
+        }
+      } catch {
+        if (!cancelled) {
+          setSuggestions([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setSearchLoading(false);
+        }
+      }
+    }, 280);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [cityQuery]);
+
+  async function handleSelectSuggestion(item: CommuneSuggestion) {
+    setSearchOpen(false);
+    setCityError(null);
+    setCityLoading(true);
+    setCityQuery(item.name);
+
+    const deptLabel = item.admin2 ? ` (${item.admin2})` : "";
+    const zoneLabel = `${formatSuggestionMeta(item)} • ${item.latitude.toFixed(2)}°, ${item.longitude.toFixed(2)}°`;
+
+    try {
+      const built = await fetchWeatherAtCoords(
+        SEARCH_ID,
+        `${item.name}${deptLabel}`,
+        zoneLabel,
+        item.latitude,
+        item.longitude
+      );
+      setSearchedSecteur(built);
+      setSelectedId(SEARCH_ID);
+    } catch (err) {
+      setCityError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de charger la météo de cette commune."
+      );
+    } finally {
+      setCityLoading(false);
+    }
+  }
+
+  async function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const q = cityQuery.trim();
+    if (q.length < 2) return;
+
+    if (suggestions.length > 0) {
+      await handleSelectSuggestion(suggestions[0]);
+      return;
+    }
+
+    setCityLoading(true);
+    setCityError(null);
+    try {
+      const results = await searchCommunesFr(q);
+      if (results.length > 0) {
+        await handleSelectSuggestion(results[0]);
+      } else {
+        setCityError(`Aucune commune trouvée pour « ${q} ».`);
+      }
+    } catch {
+      setCityError("Erreur lors de la recherche de commune.");
+    } finally {
+      setCityLoading(false);
+    }
+  }
+
+  function handleClearSearch() {
+    setCityQuery("");
+    setSuggestions([]);
+    setSearchOpen(false);
+    setCityError(null);
+    if (selectedId === SEARCH_ID) {
+      setSelectedId("amiens");
+    }
+  }
 
   function handleLocateMe() {
     setGeoError(null);
@@ -393,7 +562,9 @@ export default function MeteoSommePage() {
   }
 
   const secteur: SecteurMeteo | null =
-    selectedId === GEO_ID && geoSecteur
+    selectedId === SEARCH_ID && searchedSecteur
+      ? searchedSecteur
+      : selectedId === GEO_ID && geoSecteur
       ? geoSecteur
       : data?.secteurs.find((s) => s.id === selectedId) ?? data?.secteurs[0] ?? null;
 
@@ -455,8 +626,8 @@ export default function MeteoSommePage() {
               La météo locale dans la Somme
             </h1>
             <p className="text-body text-nuit-soft mt-1.5 max-w-2xl leading-relaxed">
-              Prévisions haute résolution par secteur ou selon votre position actuelle, vent sur le
-              littoral, créneaux secs du jour et qualité de l&apos;air.
+              Prévisions haute résolution par secteur, commune recherchée ou votre position
+              actuelle, vent sur le littoral, créneaux secs du jour et qualité de l&apos;air.
             </p>
           </div>
         </div>
@@ -477,13 +648,84 @@ export default function MeteoSommePage() {
 
         {data && secteur && (
           <>
-            {/* Sélecteur des secteurs + Géolocalisation */}
-            <section className="rounded-card bg-nuit-surface border border-white/15 p-4 sm:p-5 shadow-card">
-              <div className="flex items-center justify-between gap-2 mb-3.5 flex-wrap">
+            {/* Sélecteur des secteurs + Recherche commune + Géolocalisation */}
+            <section className="rounded-card bg-nuit-surface border border-white/15 p-4 sm:p-5 shadow-card space-y-4">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-small font-display font-bold text-nuit-ink flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-nuit-accent" aria-hidden /> Choisir un secteur du 80 ou votre position
+                  <MapPin className="w-4 h-4 text-nuit-accent" aria-hidden /> Choisir un secteur du 80, rechercher une commune ou votre position
                 </span>
                 <span className="text-small font-semibold text-nuit-soft">{secteur.zone}</span>
+              </div>
+
+              {/* Barre de recherche d'une commune */}
+              <div className="relative max-w-xl">
+                <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
+                  <div className="relative flex-1 flex items-center">
+                    <Search
+                      className="w-4 h-4 text-nuit-accent absolute left-3.5 pointer-events-none"
+                      aria-hidden
+                    />
+                    <input
+                      type="text"
+                      value={cityQuery}
+                      onFocus={() => {
+                        if (suggestions.length > 0) setSearchOpen(true);
+                      }}
+                      onChange={(e) => setCityQuery(e.target.value)}
+                      placeholder="Rechercher une autre commune (ex. Hangest-en-Santerre, Corbie, Albert...)"
+                      aria-label="Rechercher une commune"
+                      className={`w-full min-h-11 pl-10 pr-9 py-2 rounded-control bg-nuit border border-white/15 text-small font-semibold text-nuit-ink placeholder:text-nuit-soft/75 ${focusNuitClass}`}
+                    />
+                    {cityQuery && (
+                      <button
+                        type="button"
+                        onClick={handleClearSearch}
+                        aria-label="Effacer la recherche de commune"
+                        className={`p-1.5 rounded-control text-nuit-soft hover:text-nuit-ink cursor-pointer absolute right-1.5 ${focusNuitClass}`}
+                      >
+                        <X className="w-4 h-4" aria-hidden />
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={cityLoading || cityQuery.trim().length < 2}
+                    className={`min-h-11 px-4 py-2 rounded-control bg-nuit hover:bg-nuit/75 disabled:opacity-50 border border-white/15 text-small font-display font-bold text-nuit-ink transition cursor-pointer shrink-0 ${focusNuitClass}`}
+                  >
+                    {cityLoading ? "Chargement..." : "Voir"}
+                  </button>
+                </form>
+
+                {searchOpen && (searchLoading || suggestions.length > 0) && (
+                  <div
+                    role="listbox"
+                    aria-label="Suggestions de communes"
+                    className="mt-1.5 rounded-control bg-nuit border border-white/20 shadow-card overflow-hidden z-20"
+                  >
+                    {searchLoading && suggestions.length === 0 ? (
+                      <div className="px-4 py-2.5 text-small text-nuit-soft">
+                        Recherche de communes...
+                      </div>
+                    ) : (
+                      suggestions.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleSelectSuggestion(item)}
+                          className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-small hover:bg-nuit-surface transition cursor-pointer border-b last:border-b-0 border-white/10 ${focusNuitClass}`}
+                        >
+                          <span className="font-display font-bold text-nuit-ink">
+                            {item.name}
+                          </span>
+                          <span className="text-nuit-soft shrink-0">
+                            {formatSuggestionMeta(item)}
+                          </span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -505,8 +747,26 @@ export default function MeteoSommePage() {
                     : "Ma position"}
                 </button>
 
+                {searchedSecteur && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(SEARCH_ID)}
+                    className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${focusNuitClass} ${
+                      selectedId === SEARCH_ID
+                        ? "bg-nuit-accent text-nuit shadow-card"
+                        : "bg-nuit hover:bg-nuit/75 text-nuit-ink border border-white/15"
+                    }`}
+                  >
+                    <Search className="w-4 h-4" aria-hidden />
+                    {searchedSecteur.nom} • {searchedSecteur.actuel.temp}°
+                  </button>
+                )}
+
                 {data.secteurs.map((s) => {
-                  const active = s.id === secteur.id && selectedId !== GEO_ID;
+                  const active =
+                    s.id === secteur.id &&
+                    selectedId !== GEO_ID &&
+                    selectedId !== SEARCH_ID;
                   return (
                     <button
                       key={s.id}
@@ -524,8 +784,14 @@ export default function MeteoSommePage() {
                 })}
               </div>
 
+              {cityError && (
+                <p className="text-small font-semibold text-nuit-ink bg-nuit border border-amber rounded-control px-3.5 py-2.5">
+                  {cityError}
+                </p>
+              )}
+
               {geoError && (
-                <p className="mt-3 text-small font-semibold text-nuit-ink bg-nuit border border-amber rounded-control px-3.5 py-2.5">
+                <p className="text-small font-semibold text-nuit-ink bg-nuit border border-amber rounded-control px-3.5 py-2.5">
                   {geoError}
                 </p>
               )}
@@ -604,7 +870,6 @@ export default function MeteoSommePage() {
                 </div>
               </article>
 
-              {/* Carte Créneaux secs */}
               {/* Carte Créneaux secs (fond vert de la maquette) */}
               <article className="rounded-card bg-[#167D67] border border-white/15 p-6 shadow-card flex flex-col justify-between text-white">
                 <div>
