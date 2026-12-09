@@ -8,7 +8,6 @@ import {
   CloudSun,
   Compass,
   Droplets,
-  LayoutGrid,
   LocateFixed,
   MapPin,
   ShieldAlert,
@@ -19,6 +18,7 @@ import {
   Wind,
 } from "lucide-react";
 import { WeatherIcon } from "@/components/WeatherIcon";
+import BottomNav from "@/components/BottomNav";
 
 interface WeatherInfo {
   label: string;
@@ -329,6 +329,9 @@ async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMete
   };
 }
 
+const focusNuitClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nuit-accent";
+
 export default function MeteoSommePage() {
   const [data, setData] = useState<MeteoSommePayload | null>(null);
   const [selectedId, setSelectedId] = useState<string>("amiens");
@@ -415,42 +418,43 @@ export default function MeteoSommePage() {
   const upcomingHourly = secteur ? getUpcomingHourly(secteur.hourly, 16) : [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#07111F] via-[#091424] to-[#0B1728] text-slate-100">
-      {/* En-tête Bento lumineux et institutionnel */}
-      <header className="bg-[#0B1728]/85 backdrop-blur-xl border-b border-white/10">
+    <div className="min-h-screen bg-nuit text-nuit-ink font-sans pb-24">
+      <header className="bg-nuit-surface border-b border-white/15">
         <div className="max-w-6xl mx-auto px-4 py-7 sm:py-9 space-y-5">
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <img
+                src="/logo-toutpres.svg"
+                alt="Tout près !"
+                className="w-11 h-11 shrink-0 rounded-control bg-surface p-1"
+              />
               <a
                 href="https://toutpres.org/"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1E4A5F]/65 hover:bg-[#1E4A5F] border border-[#31C6FF]/35 text-xs font-bold text-white transition"
+                className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-nuit hover:bg-nuit/80 border border-white/15 text-small font-display font-bold text-nuit-ink transition ${focusNuitClass}`}
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#31C6FF]" /> Portail Tout près !
+                <ArrowLeft className="w-4 h-4 text-nuit-accent" aria-hidden /> Portail Tout près !
               </a>
               <a
                 href="https://sortirdanslasomme.toutpres.org/services/"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C8A04A]/20 hover:bg-[#C8A04A]/30 border border-[#C8A04A]/45 text-xs font-bold text-[#F3DFAD] transition"
+                className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-nuit hover:bg-nuit/80 border border-amber/60 text-small font-display font-bold text-nuit-ink transition ${focusNuitClass}`}
               >
-                Sortir dans la Somme <ArrowUpRight className="w-3.5 h-3.5 text-[#C8A04A]" />
+                Sortir dans la Somme <ArrowUpRight className="w-4 h-4 text-amber" aria-hidden />
               </a>
             </div>
 
             {updatedLabel && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1E4A5F]/75 border border-[#31C6FF]/40 text-xs font-extrabold text-[#9BE3FF]">
-                <CloudSun className="w-3.5 h-3.5 text-[#31C6FF]" />
+              <span className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-nuit border border-white/15 text-small font-display font-bold text-nuit-accent">
+                <CloudSun className="w-4 h-4 text-nuit-accent" aria-hidden />
                 Actualisé le {updatedLabel}
               </span>
             )}
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E4A5F]/70 border border-[#C8A04A]/45 text-[#F3DFAD] text-[11px] font-extrabold tracking-wide mb-3">
-              <LayoutGrid className="w-3.5 h-3.5 text-[#C8A04A]" /> Météo &amp; Conditions locales • Somme (80)
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-nuit-ink">
               La météo locale dans la Somme
             </h1>
-            <p className="text-sm sm:text-base text-slate-200/90 mt-1.5 max-w-2xl leading-relaxed">
+            <p className="text-body text-nuit-soft mt-1.5 max-w-2xl leading-relaxed">
               Prévisions haute résolution par secteur ou selon votre position actuelle, vent sur le
               littoral, créneaux secs du jour et qualité de l&apos;air.
             </p>
@@ -460,26 +464,26 @@ export default function MeteoSommePage() {
 
       <main className="max-w-6xl mx-auto px-4 py-7 sm:py-9 space-y-6">
         {error && (
-          <div className="rounded-3xl bg-rose-950/80 border border-rose-500/50 p-6 text-sm text-rose-100 font-semibold">
+          <div className="rounded-card bg-nuit-surface border-2 border-amber p-6 text-body text-nuit-ink font-semibold shadow-card">
             {error}
           </div>
         )}
 
         {!data && !error && (
-          <div className="rounded-3xl bg-[#1E4A5F]/70 border border-white/15 p-8 text-sm font-semibold text-white">
+          <div className="rounded-card bg-nuit-surface border border-white/15 p-8 text-body font-semibold text-nuit-ink shadow-card">
             Chargement du bulletin météorologique de la Somme...
           </div>
         )}
 
         {data && secteur && (
           <>
-            {/* Sélecteur rapide des 10 secteurs + Géolocalisation */}
-            <section className="rounded-3xl bg-[#13273B] border border-white/15 ring-1 ring-white/10 p-4 sm:p-5 shadow-xl">
-              <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#31C6FF]" /> Choisir un secteur du 80 ou votre position
+            {/* Sélecteur des secteurs + Géolocalisation */}
+            <section className="rounded-card bg-nuit-surface border border-white/15 p-4 sm:p-5 shadow-card">
+              <div className="flex items-center justify-between gap-2 mb-3.5 flex-wrap">
+                <span className="text-small font-display font-bold text-nuit-ink flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-nuit-accent" aria-hidden /> Choisir un secteur du 80 ou votre position
                 </span>
-                <span className="text-xs font-bold text-[#E8CE91]">{secteur.zone}</span>
+                <span className="text-small font-semibold text-nuit-soft">{secteur.zone}</span>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -487,13 +491,13 @@ export default function MeteoSommePage() {
                   type="button"
                   onClick={handleLocateMe}
                   disabled={geoLoading}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold transition cursor-pointer ${
+                  className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${focusNuitClass} ${
                     selectedId === GEO_ID
-                      ? "bg-[#31C6FF] text-[#07111F] shadow-md shadow-[#31C6FF]/25 ring-2 ring-white/50"
-                      : "bg-[#167D67]/45 hover:bg-[#167D67]/70 text-emerald-100 border border-emerald-300/40"
+                      ? "bg-nuit-accent text-nuit shadow-card"
+                      : "bg-nuit hover:bg-nuit/75 text-nuit-ink border border-white/15"
                   }`}
                 >
-                  <LocateFixed className="w-3.5 h-3.5" />
+                  <LocateFixed className="w-4 h-4" aria-hidden />
                   {geoLoading
                     ? "Localisation..."
                     : geoSecteur
@@ -508,10 +512,10 @@ export default function MeteoSommePage() {
                       key={s.id}
                       type="button"
                       onClick={() => setSelectedId(s.id)}
-                      className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold transition cursor-pointer ${
+                      className={`min-h-11 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${focusNuitClass} ${
                         active
-                          ? "bg-[#31C6FF] text-[#07111F] shadow-md shadow-[#31C6FF]/25 ring-2 ring-white/50"
-                          : "bg-[#1E4A5F]/55 hover:bg-[#1E4A5F] text-slate-100 border border-white/15"
+                          ? "bg-nuit-accent text-nuit shadow-card"
+                          : "bg-nuit hover:bg-nuit/75 text-nuit-ink border border-white/15"
                       }`}
                     >
                       {s.nom} • {s.actuel.temp}°
@@ -521,99 +525,105 @@ export default function MeteoSommePage() {
               </div>
 
               {geoError && (
-                <p className="mt-3 text-xs font-bold text-[#F3DFAD] bg-[#091524]/70 border border-[#C8A04A]/40 rounded-2xl px-3.5 py-2.5">
+                <p className="mt-3 text-small font-semibold text-nuit-ink bg-nuit border border-amber rounded-control px-3.5 py-2.5">
                   {geoError}
                 </p>
               )}
             </section>
 
-            {/* Grille Bento principale : les 4 tuiles thématiques */}
-            <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {/* Tuile 1 : Conditions actuelles */}
-              <article className="rounded-3xl bg-gradient-to-br from-[#275E78] to-[#1E4A5F] border border-[#31C6FF]/40 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
+            {/* 1. Carte principale « En ce moment » (chiffre 56 px Nunito) */}
+            <article className="rounded-card bg-nuit-surface border border-white/15 p-6 sm:p-7 shadow-card">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9BE3FF]">
+                  <span className="text-small font-display font-extrabold uppercase tracking-wider text-nuit-accent">
                     En ce moment • {secteur.nom}
                   </span>
-                  <div className="mt-3 flex items-center justify-between gap-2">
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-4xl font-black text-white">
-                        {secteur.actuel.temp}°C
-                      </span>
-                      <span className="text-xs font-bold text-slate-100/90">
-                        Ressenti {secteur.actuel.ressenti}°C
-                      </span>
-                    </div>
-                    <div className="p-2.5 rounded-2xl bg-[#091524]/45 border border-white/15">
-                      <WeatherIcon
-                        icon={secteur.actuel.weather.icon}
-                        label={secteur.actuel.weather.label}
-                        isNight={isCurrentNight}
-                        className="w-7 h-7"
-                      />
-                    </div>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-4">
+                    <span className="font-display text-[56px] leading-none font-extrabold text-nuit-ink">
+                      {secteur.actuel.temp}°C
+                    </span>
+                    <span className="text-body font-semibold text-nuit-soft">
+                      Ressenti {secteur.actuel.ressenti}°C
+                    </span>
                   </div>
-                  <p className="text-sm font-bold text-white mt-1.5">
+                  <p className="text-h2 font-display font-bold text-nuit-ink mt-2">
                     {secteur.actuel.weather.label}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-slate-100 font-semibold">
-                  <span className="inline-flex items-center gap-1">
-                    <Sunrise className="w-3.5 h-3.5 text-[#E8CE91]" />
-                    {secteur.daily[0]?.leverSoleil}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Sunset className="w-3.5 h-3.5 text-[#C8A04A]" />
-                    {secteur.daily[0]?.coucherSoleil}
-                  </span>
-                  <span className="text-[#9BE3FF] font-bold">UV {secteur.daily[0]?.uvMax}</span>
+                <div className="p-3.5 rounded-control bg-nuit border border-white/15 self-start sm:self-center">
+                  <WeatherIcon
+                    icon={secteur.actuel.weather.icon}
+                    label={secteur.actuel.weather.label}
+                    isNight={isCurrentNight}
+                    className="w-8 h-8"
+                  />
                 </div>
-              </article>
+              </div>
 
-              {/* Tuile 2 : Vent & Littoral */}
-              <article className="rounded-3xl bg-gradient-to-br from-[#1B7785] to-[#15606B] border border-teal-300/35 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
+              <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-small text-nuit-soft font-semibold">
+                <span className="inline-flex items-center gap-1.5 text-nuit-ink">
+                  <Sunrise className="w-4 h-4 text-nuit-accent" aria-hidden />
+                  Lever {secteur.daily[0]?.leverSoleil}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-nuit-ink">
+                  <Sunset className="w-4 h-4 text-amber" aria-hidden />
+                  Coucher {secteur.daily[0]?.coucherSoleil}
+                </span>
+                <span className="text-nuit-accent font-display font-bold">
+                  UV max {secteur.daily[0]?.uvMax}
+                </span>
+              </div>
+            </article>
+
+            {/* 2. Deux cartes côte à côte : Vent & Littoral / Créneaux secs */}
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Carte Vent & Littoral */}
+              <article className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-100 flex items-center gap-1">
-                    <Wind className="w-3.5 h-3.5 text-teal-200" /> Vent &amp; Littoral
-                  </span>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-3xl font-black text-white">
-                      {secteur.actuel.rafalesKmh}
+                  <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
+                    <Wind className="w-5 h-5 text-nuit-accent shrink-0" aria-hidden />
+                    <span>Vent &amp; Littoral</span>
+                  </h2>
+                  <div className="mt-3 flex items-baseline gap-2.5">
+                    <span className="font-display text-3xl font-extrabold text-nuit-ink">
+                      {secteur.actuel.rafalesKmh} km/h
                     </span>
-                    <span className="text-xs font-bold text-teal-100/90">km/h en rafales</span>
+                    <span className="text-small font-semibold text-nuit-soft">en rafales</span>
                   </div>
-                  <p className="text-xs font-semibold text-white/95 mt-1">
-                    Vent moyen {secteur.actuel.ventKmh} km/h • Secteur{" "}
-                    <strong className="text-white">{secteur.actuel.direction}</strong>
+                  <p className="text-body text-nuit-soft mt-1.5">
+                    Vent moyen <strong className="text-nuit-ink">{secteur.actuel.ventKmh} km/h</strong> • Secteur{" "}
+                    <strong className="text-nuit-ink">{secteur.actuel.direction}</strong>
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/15 text-xs text-teal-50 font-semibold">
-                  Pointe 80 : <strong className="text-white">{data.departement.maxRafaleDept} km/h</strong> (
+                <div className="mt-5 pt-4 border-t border-white/15 text-small text-nuit-soft">
+                  Pointe dans le 80 :{" "}
+                  <strong className="text-nuit-ink">{data.departement.maxRafaleDept} km/h</strong> (
                   {data.departement.secteurMaxRafale})
                 </div>
               </article>
 
-              {/* Tuile 3 : Créneaux secs du jour */}
-              <article className="rounded-3xl bg-gradient-to-br from-[#1C987D] to-[#167D67] border border-emerald-200/35 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
+              {/* Carte Créneaux secs */}
+              <article className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-100 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-200" /> Créneaux secs (7h – 22h)
-                  </span>
+                  <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-nuit-accent shrink-0" aria-hidden />
+                    <span>Créneaux secs (7h – 22h)</span>
+                  </h2>
                   {secteur.creneauxSecs.length > 0 ? (
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-3.5 flex flex-wrap gap-2">
                       {secteur.creneauxSecs.map((slot) => (
                         <span
                           key={slot}
-                          className="px-2.5 py-1 rounded-xl bg-[#092B23]/65 border border-emerald-200/35 text-white text-xs font-extrabold"
+                          className="px-3 py-1.5 rounded-full bg-nuit border border-white/15 text-nuit-ink text-small font-display font-bold"
                         >
                           {slot}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <p className="mt-3 text-xs font-bold text-[#F3DFAD]">
+                    <p className="mt-3 text-body font-semibold text-nuit-soft">
                       Temps humide dominant aujourd&apos;hui sur ce secteur.
                     </p>
                   )}
@@ -622,75 +632,63 @@ export default function MeteoSommePage() {
                 <div className="mt-5 pt-4 border-t border-white/15">
                   <a
                     href="https://sortirdanslasomme.toutpres.org/plan-b-meteo/"
-                    className="inline-flex items-center gap-1 text-xs font-extrabold text-white hover:text-[#F3DFAD] transition"
+                    className={`min-h-11 inline-flex items-center gap-1.5 text-small font-display font-bold text-nuit-accent hover:underline ${focusNuitClass}`}
                   >
-                    Idées de sorties adaptées <ArrowUpRight className="w-3.5 h-3.5" />
+                    Idées de sorties adaptées <ArrowUpRight className="w-4 h-4" aria-hidden />
                   </a>
-                </div>
-              </article>
-
-              {/* Tuile 4 : Qualité de l'air & Vigilance */}
-              <article className="rounded-3xl bg-gradient-to-br from-[#6770A6] to-[#555C8A] border border-indigo-200/35 ring-1 ring-white/15 p-6 shadow-xl flex flex-col justify-between">
-                <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-100 flex items-center gap-1">
-                    <Compass className="w-3.5 h-3.5 text-indigo-100" /> Air &amp; Vigilance 80
-                  </span>
-                  <div className="mt-3 flex items-center gap-2">
-                    <span className="text-2xl font-black text-white">
-                      Air {secteur.air.niveau}
-                    </span>
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#191E3B]/65 text-white border border-white/20">
-                      IQA {secteur.air.aqi}
-                    </span>
-                  </div>
-                  <p className="text-xs text-indigo-50/90 mt-1">
-                    PM2.5 : {secteur.air.pm25} µg/m³ • PM10 : {secteur.air.pm10} µg/m³
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-white/15 text-xs font-bold text-white">
-                  {data.departement.vigilances[0]?.titre}
                 </div>
               </article>
             </section>
 
-            {/* Encart Vigilance départementale */}
-            <section className="rounded-3xl bg-gradient-to-r from-[#14293E] via-[#173049] to-[#1E4A5F]/65 border border-[#C8A04A]/35 ring-1 ring-white/10 p-6 shadow-xl space-y-3">
-              <h2 className="font-black text-base text-white flex items-center gap-2">
-                <ShieldAlert className="w-5 h-5 text-[#C8A04A] shrink-0" />
-                <span>Points d&apos;attention dans la Somme</span>
-              </h2>
+            {/* 3. Carte d'alerte avec bordure ambre : Gel, Vigilance, Qualité de l'air & Points d'attention */}
+            <section className="rounded-card bg-nuit-surface border-2 border-amber p-6 shadow-card space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
+                  <ShieldAlert className="w-5 h-5 text-amber shrink-0" aria-hidden />
+                  <span>Vigilance, gel, qualité de l&apos;air &amp; points d&apos;attention</span>
+                </h2>
+
+                <div className="inline-flex items-center gap-2 text-small text-nuit-soft">
+                  <Compass className="w-4 h-4 text-nuit-accent shrink-0" aria-hidden />
+                  <span>
+                    Air <strong className="text-nuit-ink">{secteur.air.niveau}</strong> (IQA{" "}
+                    <strong className="text-nuit-accent">{secteur.air.aqi}</strong> • PM2.5{" "}
+                    {secteur.air.pm25} µg/m³ • PM10 {secteur.air.pm10} µg/m³)
+                  </span>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {data.departement.vigilances.map((v, idx) => (
                   <div
                     key={idx}
-                    className="rounded-2xl bg-[#091524]/80 border border-white/10 p-4"
+                    className="rounded-control bg-nuit border border-white/15 p-4"
                   >
-                    <p className="text-xs sm:text-sm font-extrabold text-white">{v.titre}</p>
-                    <p className="text-xs text-slate-200/90 mt-1 leading-relaxed">{v.conseil}</p>
+                    <p className="text-body font-display font-bold text-nuit-ink">{v.titre}</p>
+                    <p className="text-small text-nuit-soft mt-1 leading-relaxed">{v.conseil}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Prévisions heure par heure avec icônes */}
-            <section className="rounded-3xl bg-[#13273B] border border-white/15 ring-1 ring-white/10 p-6 shadow-xl">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="font-black text-base sm:text-lg text-white flex items-center gap-2">
-                  <Sun className="w-5 h-5 text-[#C8A04A]" />
+            {/* 4a. Évolution heure par heure : ligne défilante horizontale */}
+            <section className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card">
+              <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
+                <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
+                  <Sun className="w-5 h-5 text-nuit-accent shrink-0" aria-hidden />
                   <span>Évolution heure par heure — {secteur.nom}</span>
                 </h2>
-                <span className="text-xs font-semibold text-slate-300">Prochaines 24h</span>
+                <span className="text-small font-semibold text-nuit-soft">Prochaines 24h</span>
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 gap-2.5">
+              <div className="flex gap-3 overflow-x-auto pb-2">
                 {upcomingHourly.map((h, idx) => (
                   <div
                     key={`${h.heure}-${idx}`}
-                    className="rounded-2xl bg-[#1E4A5F]/45 p-3 text-center border border-white/10 flex flex-col items-center"
+                    className="min-w-[112px] shrink-0 rounded-control bg-nuit p-3.5 text-center border border-white/15 flex flex-col items-center"
                   >
-                    <span className="text-xs font-extrabold text-slate-200">{h.heure}</span>
-                    <div className="my-1.5 p-1.5 rounded-xl bg-[#091524]/55 border border-white/10">
+                    <span className="text-small font-display font-bold text-nuit-ink">{h.heure}</span>
+                    <div className="my-2 p-2 rounded-control bg-nuit-surface border border-white/15">
                       <WeatherIcon
                         icon={h.weather.icon}
                         label={h.weather.label}
@@ -702,38 +700,38 @@ export default function MeteoSommePage() {
                         className="w-5 h-5"
                       />
                     </div>
-                    <span className="text-lg font-black text-white leading-tight">
+                    <span className="font-display text-h2 font-extrabold text-nuit-ink leading-tight">
                       {h.temp}°
                     </span>
-                    <span className="text-[11px] text-slate-100/90 truncate w-full mt-0.5">
+                    <span className="text-small text-nuit-soft truncate w-full mt-0.5">
                       {h.weather.label}
                     </span>
-                    <span className="text-[11px] font-bold text-[#31C6FF] inline-flex items-center gap-0.5 mt-1">
-                      <Droplets className="w-3 h-3" /> {h.pluieProb}%
+                    <span className="text-small font-display font-bold text-nuit-accent inline-flex items-center gap-1 mt-1">
+                      <Droplets className="w-3.5 h-3.5" aria-hidden /> {h.pluieProb}%
                     </span>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Prévisions sur 7 jours avec icônes */}
-            <section className="rounded-3xl bg-[#13273B] border border-white/15 ring-1 ring-white/10 p-6 shadow-xl">
-              <h2 className="font-black text-base sm:text-lg text-white mb-4 flex items-center gap-2">
-                <CloudRain className="w-5 h-5 text-[#31C6FF]" />
+            {/* 4b. Tendance sur 7 jours */}
+            <section className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card">
+              <h2 className="font-display text-h2 font-bold text-nuit-ink mb-4 flex items-center gap-2">
+                <CloudRain className="w-5 h-5 text-nuit-accent shrink-0" aria-hidden />
                 <span>Tendance sur 7 jours — {secteur.nom}</span>
               </h2>
 
-              <div className="divide-y divide-white/10">
+              <div className="divide-y divide-white/15">
                 {secteur.daily.map((d, idx) => (
                   <div
                     key={d.date}
-                    className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm"
+                    className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-body"
                   >
-                    <div className="w-32 font-extrabold text-white capitalize">
+                    <div className="w-32 font-display font-bold text-nuit-ink capitalize">
                       {formatDayFr(d.date, idx)}
                     </div>
-                    <div className="flex-1 min-w-[150px] text-slate-100 font-semibold flex items-center gap-2.5">
-                      <span className="p-1.5 rounded-xl bg-[#1E4A5F]/55 border border-white/10 shrink-0">
+                    <div className="flex-1 min-w-[150px] text-nuit-ink font-semibold flex items-center gap-2.5">
+                      <span className="p-1.5 rounded-control bg-nuit border border-white/15 shrink-0">
                         <WeatherIcon
                           icon={d.weather.icon}
                           label={d.weather.label}
@@ -742,17 +740,17 @@ export default function MeteoSommePage() {
                       </span>
                       <span>{d.weather.label}</span>
                     </div>
-                    <div className="flex items-center gap-4 text-xs font-bold text-slate-200">
-                      <span className="inline-flex items-center gap-1 text-[#31C6FF]">
-                        <Droplets className="w-3.5 h-3.5" /> {d.pluieProb}% ({d.pluieMm} mm)
+                    <div className="flex items-center gap-4 text-small font-semibold text-nuit-soft">
+                      <span className="inline-flex items-center gap-1 text-nuit-accent">
+                        <Droplets className="w-4 h-4" aria-hidden /> {d.pluieProb}% ({d.pluieMm} mm)
                       </span>
-                      <span className="inline-flex items-center gap-1 text-teal-200">
-                        <Wind className="w-3.5 h-3.5" /> {d.rafalesMax} km/h
+                      <span className="inline-flex items-center gap-1 text-nuit-ink">
+                        <Wind className="w-4 h-4 text-nuit-accent" aria-hidden /> {d.rafalesMax} km/h
                       </span>
                     </div>
-                    <div className="w-24 text-right font-black">
-                      <span className="text-slate-300 mr-2">{d.tempMin}°</span>
-                      <span className="text-white">{d.tempMax}°</span>
+                    <div className="w-24 text-right font-display font-extrabold">
+                      <span className="text-nuit-soft mr-2">{d.tempMin}°</span>
+                      <span className="text-nuit-ink">{d.tempMax}°</span>
                     </div>
                   </div>
                 ))}
@@ -761,6 +759,8 @@ export default function MeteoSommePage() {
           </>
         )}
       </main>
+
+      <BottomNav active="meteo" nuit />
     </div>
   );
 }
