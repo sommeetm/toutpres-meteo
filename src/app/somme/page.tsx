@@ -591,14 +591,34 @@ export default function MeteoSommePage() {
   return (
     <div className="min-h-screen bg-nuit text-nuit-ink font-sans pb-24">
       <header className="bg-nuit-surface border-b border-white/15">
-        <div className="max-w-6xl mx-auto px-4 py-7 sm:py-9 space-y-5">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-5">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <a
+                href="https://toutpres.org/"
+                className={`w-11 h-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center ${focusNuitClass}`}
+                aria-label="Accueil Tout près ! dans la Somme"
+              >
+                <img
+                  src="/logo-toutpres.svg"
+                  alt="Tout près ! dans la Somme"
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </a>
+              <div className="min-w-0">
+                <a
+                  href="https://toutpres.org/"
+                  className={`inline-block font-display font-extrabold text-h2 leading-tight tracking-tight text-nuit-ink hover:text-nuit-accent transition rounded-control ${focusNuitClass}`}
+                >
+                  Tout près ! dans la Somme
+                </a>
+                <p className="text-small text-nuit-soft truncate">
+                  Prévisions haute résolution par secteur, commune ou position actuelle dans le 80.
+                </p>
+              </div>
+            </div>
+
             <div className="flex items-center gap-2.5 flex-wrap">
-              <img
-                src="/logo-toutpres.svg"
-                alt="Tout près !"
-                className="w-11 h-11 shrink-0 rounded-control bg-surface p-1"
-              />
               <a
                 href="https://toutpres.org/"
                 className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-nuit hover:bg-nuit/80 border border-white/15 text-small font-display font-bold text-nuit-ink transition ${focusNuitClass}`}
@@ -611,14 +631,13 @@ export default function MeteoSommePage() {
               >
                 Sortir dans la Somme <ArrowUpRight className="w-4 h-4 text-amber" aria-hidden />
               </a>
+              {updatedLabel && (
+                <span className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-nuit border border-white/15 text-small font-display font-bold text-nuit-accent">
+                  <CloudSun className="w-4 h-4 text-nuit-accent" aria-hidden />
+                  Actualisé le {updatedLabel}
+                </span>
+              )}
             </div>
-
-            {updatedLabel && (
-              <span className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-nuit border border-white/15 text-small font-display font-bold text-nuit-accent">
-                <CloudSun className="w-4 h-4 text-nuit-accent" aria-hidden />
-                Actualisé le {updatedLabel}
-              </span>
-            )}
           </div>
 
           <div>
@@ -626,8 +645,7 @@ export default function MeteoSommePage() {
               La météo locale dans la Somme
             </h1>
             <p className="text-body text-nuit-soft mt-1.5 max-w-2xl leading-relaxed">
-              Prévisions haute résolution par secteur, commune recherchée ou votre position
-              actuelle, vent sur le littoral, créneaux secs du jour et qualité de l&apos;air.
+              Vent sur le littoral, créneaux secs du jour, vigilance et qualité de l&apos;air.
             </p>
           </div>
         </div>
