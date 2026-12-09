@@ -1,1 +1,51 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@theme {
+  /* Couleurs de surface et texte */
+  --color-sable: #FFF8EE;
+  --color-surface: #FFFFFF;
+  --color-line: #E8DFD0;
+  --color-ink: #1B2A3A;
+  --color-ink-soft: #566273;
+
+  /* Couleurs principales et actions */
+  --color-primary: #0F4C5C;
+  --color-primary-tint: #E6F0F6;
+  --color-amber: #F59E0B;
+  --color-amber-tint: #FDEBD3;
+  --color-amber-ink: #8A4A00;
+
+  /* Univers */
+  --color-territoire: #0B6B5D;
+  --color-territoire-tint: #DDF1EC;
+  --color-agenda: #8A4A00;
+  --color-agenda-tint: #FDEBD3;
+  --color-meteo: #1F5F94;
+  --color-meteo-tint: #E1EEF8;
+  --color-balades: #6B4E9B;
+  --color-balades-tint: #EEE8F6;
+
+  /* États */
+  --color-ok: #1E7A4F;
+  --color-warn: #B45309;
+  --color-danger: #9B2C1F;
+
+  /* Mode crépuscule (Météo) */
+  --color-nuit: #0F2236;
+  --color-nuit-surface: #16324B;
+  --color-nuit-ink: #F3F6FA;
+  --color-nuit-soft: #B8C7D9;
+  --color-nuit-accent: #8CC8F0;
+
+  /* Polices */
+  --font-display: var(--font-nunito), "Nunito", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+
+  /* Rayons */
+  --radius-card: 24px;
+  --radius-control: 16px;
+
+  /* Ombres */
+  --shadow-card: 0 10px 28px -12px rgba(27, 42, 58, 0.14);
+}
