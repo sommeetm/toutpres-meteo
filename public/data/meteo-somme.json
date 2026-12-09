@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-09T19:43:36.531Z",
+  "updatedAt": "2026-12-09T22:18:56.396Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
     "nom": "Somme",
-    "maxRafaleDept": 36,
-    "secteurMaxRafale": "Saint-Valery-sur-Somme",
+    "maxRafaleDept": 33,
+    "secteurMaxRafale": "Rue & Le Crotoy",
     "minTempDept": 1,
     "maxPluieDept": 6.4,
     "vigilances": [
@@ -27,9 +27,9 @@
       "actuel": {
         "temp": 11,
         "ressenti": 9,
-        "pluieMm": 0.1,
-        "ventKmh": 13,
-        "rafalesKmh": 25,
+        "pluieMm": 0,
+        "ventKmh": 15,
+        "rafalesKmh": 28,
         "direction": "O",
         "weather": {
           "label": "Bruine",
@@ -37,11 +37,11 @@
         }
       },
       "air": {
-        "aqi": 21,
-        "niveau": "Correct",
-        "couleur": "teal",
+        "aqi": 20,
+        "niveau": "Bon",
+        "couleur": "emerald",
         "pm10": 7,
-        "pm25": 4
+        "pm25": 5
       },
       "creneauxSecs": [
         "07:00 – 15:00",
@@ -295,7 +295,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 30,
+          "rafales": 26,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -306,7 +306,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 29,
+          "rafales": 28,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -338,7 +338,7 @@
           },
           "tempMin": 10,
           "tempMax": 12,
-          "pluieMm": 4,
+          "pluieMm": 3.9,
           "pluieProb": 0,
           "ventMax": 32,
           "rafalesMax": 64,
@@ -436,11 +436,11 @@
       "lon": 1.8358,
       "littoral": false,
       "actuel": {
-        "temp": 12,
+        "temp": 11,
         "ressenti": 10,
-        "pluieMm": 0.2,
+        "pluieMm": 0.1,
         "ventKmh": 18,
-        "rafalesKmh": 28,
+        "rafalesKmh": 29,
         "direction": "O",
         "weather": {
           "label": "Bruine",
@@ -448,9 +448,9 @@
         }
       },
       "air": {
-        "aqi": 21,
-        "niveau": "Correct",
-        "couleur": "teal",
+        "aqi": 20,
+        "niveau": "Bon",
+        "couleur": "emerald",
         "pm10": 8,
         "pm25": 5
       },
@@ -707,7 +707,7 @@
           "temp": 12,
           "pluieProb": 0,
           "pluieMm": 0.1,
-          "rafales": 31,
+          "rafales": 32,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -715,7 +715,7 @@
         },
         {
           "heure": "23:00",
-          "temp": 12,
+          "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 28,
@@ -750,7 +750,7 @@
           },
           "tempMin": 10,
           "tempMax": 13,
-          "pluieMm": 5.1,
+          "pluieMm": 5,
           "pluieProb": 0,
           "ventMax": 36,
           "rafalesMax": 69,
@@ -848,23 +848,23 @@
       "lon": 1.6297,
       "littoral": true,
       "actuel": {
-        "temp": 12,
+        "temp": 11,
         "ressenti": 9,
-        "pluieMm": 0.2,
-        "ventKmh": 28,
-        "rafalesKmh": 36,
+        "pluieMm": 0,
+        "ventKmh": 26,
+        "rafalesKmh": 32,
         "direction": "O",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 22,
+        "aqi": 21,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 8,
-        "pm25": 5
+        "pm10": 9,
+        "pm25": 4
       },
       "creneauxSecs": [
         "07:00 – 12:00",
@@ -1105,7 +1105,7 @@
         },
         {
           "heure": "21:00",
-          "temp": 12,
+          "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0.5,
           "rafales": 36,
@@ -1116,10 +1116,10 @@
         },
         {
           "heure": "22:00",
-          "temp": 12,
+          "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 36,
+          "rafales": 35,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1127,10 +1127,10 @@
         },
         {
           "heure": "23:00",
-          "temp": 12,
+          "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 31,
+          "rafales": 32,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1260,23 +1260,23 @@
       "lon": 1.6681,
       "littoral": true,
       "actuel": {
-        "temp": 12,
+        "temp": 11,
         "ressenti": 9,
-        "pluieMm": 0.2,
+        "pluieMm": 0,
         "ventKmh": 22,
-        "rafalesKmh": 34,
+        "rafalesKmh": 33,
         "direction": "O",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 23,
-        "niveau": "Correct",
-        "couleur": "teal",
-        "pm10": 9,
-        "pm25": 4
+        "aqi": 20,
+        "niveau": "Bon",
+        "couleur": "emerald",
+        "pm10": 10,
+        "pm25": 5
       },
       "creneauxSecs": [
         "07:00 – 12:00",
@@ -1528,10 +1528,10 @@
         },
         {
           "heure": "22:00",
-          "temp": 12,
+          "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 35,
+          "rafales": 34,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -1539,7 +1539,7 @@
         },
         {
           "heure": "23:00",
-          "temp": 12,
+          "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 32,
@@ -1673,14 +1673,14 @@
       "littoral": true,
       "actuel": {
         "temp": 11,
-        "ressenti": 8,
+        "ressenti": 9,
         "pluieMm": 0,
-        "ventKmh": 23,
-        "rafalesKmh": 36,
+        "ventKmh": 21,
+        "rafalesKmh": 31,
         "direction": "O",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -1943,7 +1943,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 35,
+          "rafales": 34,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -1954,7 +1954,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 32,
+          "rafales": 31,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -2085,7 +2085,7 @@
       "littoral": false,
       "actuel": {
         "temp": 11,
-        "ressenti": 8,
+        "ressenti": 9,
         "pluieMm": 0,
         "ventKmh": 16,
         "rafalesKmh": 26,
@@ -2354,7 +2354,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 24,
+          "rafales": 22,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -2365,7 +2365,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 26,
+          "rafales": 24,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -2497,13 +2497,13 @@
       "actuel": {
         "temp": 10,
         "ressenti": 8,
-        "pluieMm": 0.1,
-        "ventKmh": 14,
-        "rafalesKmh": 23,
+        "pluieMm": 0,
+        "ventKmh": 15,
+        "rafalesKmh": 26,
         "direction": "O",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -2765,7 +2765,7 @@
           "temp": 10,
           "pluieProb": 0,
           "pluieMm": 0.2,
-          "rafales": 23,
+          "rafales": 24,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -2773,10 +2773,10 @@
         },
         {
           "heure": "23:00",
-          "temp": 10,
+          "temp": 11,
           "pluieProb": 0,
-          "pluieMm": 0.5,
-          "rafales": 24,
+          "pluieMm": 0.1,
+          "rafales": 25,
           "weather": {
             "label": "Bruine",
             "icon": "drizzle"
@@ -2792,7 +2792,7 @@
           },
           "tempMin": 1,
           "tempMax": 11,
-          "pluieMm": 2.7,
+          "pluieMm": 2.3,
           "pluieProb": 0,
           "ventMax": 22,
           "rafalesMax": 35,
@@ -2909,19 +2909,19 @@
         "temp": 10,
         "ressenti": 8,
         "pluieMm": 0,
-        "ventKmh": 14,
-        "rafalesKmh": 23,
+        "ventKmh": 15,
+        "rafalesKmh": 24,
         "direction": "O",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
         "aqi": 19,
         "niveau": "Bon",
         "couleur": "emerald",
-        "pm10": 7,
+        "pm10": 6,
         "pm25": 4
       },
       "creneauxSecs": [
@@ -3187,7 +3187,7 @@
           "temp": 10,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 21,
+          "rafales": 22,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -3219,7 +3219,7 @@
           },
           "tempMin": 9,
           "tempMax": 12,
-          "pluieMm": 6.3,
+          "pluieMm": 6.2,
           "pluieProb": 0,
           "ventMax": 30,
           "rafalesMax": 67,
@@ -3319,21 +3319,21 @@
       "actuel": {
         "temp": 10,
         "ressenti": 8,
-        "pluieMm": 0.1,
-        "ventKmh": 13,
-        "rafalesKmh": 22,
-        "direction": "NO",
+        "pluieMm": 0,
+        "ventKmh": 14,
+        "rafalesKmh": 23,
+        "direction": "O",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 20,
+        "aqi": 19,
         "niveau": "Bon",
         "couleur": "emerald",
         "pm10": 6,
-        "pm25": 3
+        "pm25": 4
       },
       "creneauxSecs": [
         "07:00 – 17:00",
@@ -3730,20 +3730,20 @@
       "actuel": {
         "temp": 11,
         "ressenti": 9,
-        "pluieMm": 0,
-        "ventKmh": 16,
-        "rafalesKmh": 26,
+        "pluieMm": 0.1,
+        "ventKmh": 17,
+        "rafalesKmh": 27,
         "direction": "O",
         "weather": {
-          "label": "Couvert",
-          "icon": "cloud"
+          "label": "Bruine",
+          "icon": "drizzle"
         }
       },
       "air": {
-        "aqi": 19,
+        "aqi": 18,
         "niveau": "Bon",
         "couleur": "emerald",
-        "pm10": 7,
+        "pm10": 8,
         "pm25": 5
       },
       "creneauxSecs": [
@@ -3998,7 +3998,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 22,
+          "rafales": 21,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
@@ -4009,7 +4009,7 @@
           "temp": 11,
           "pluieProb": 0,
           "pluieMm": 0,
-          "rafales": 27,
+          "rafales": 26,
           "weather": {
             "label": "Couvert",
             "icon": "cloud"
