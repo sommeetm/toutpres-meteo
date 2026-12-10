@@ -7,61 +7,46 @@ const focusClass =
 export default function MeteoHomePage() {
   return (
     <div className="min-h-screen bg-sable text-ink font-sans pb-24">
-      <header className="bg-gradient-to-b from-[#D4EEE7] to-sable border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-4">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-3.5">
+      <header className="bg-[#EBF4FC] border-b border-line text-ink">
+        <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-5">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-3.5 min-w-0">
               <a
                 href="https://toutpres.org/"
-                aria-label="Portail Tout près !"
-                className={`min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-control ${focusClass}`}
+                className="w-11 h-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                aria-label="Accueil Tout près ! dans la Somme"
               >
                 <img
                   src="/logo-toutpres.svg"
-                  alt="Tout près !"
+                  alt="Tout près ! dans la Somme"
                   className="w-11 h-11 object-contain"
                 />
               </a>
-              <div>
-                <a
-                  href="https://toutpres.org/"
-                  className={`font-display font-extrabold text-ink text-h2 leading-tight hover:text-primary transition rounded-control ${focusClass}`}
-                >
-                  Tout près !
-                </a>
-                <p className="text-small text-ink-soft">
-                  Service Météo • Tout près !
-                </p>
-              </div>
+              <a
+                href="https://toutpres.org/"
+                className="font-display text-h2 font-extrabold leading-none tracking-tight text-ink hover:text-primary transition rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Tout près ! dans la Somme
+              </a>
             </div>
 
             <div className="flex items-center gap-2.5 flex-wrap">
               <a
                 href="https://toutpres.org/"
-                className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition ${focusClass}`}
+                className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-surface hover:bg-white/80 border border-line text-small font-display font-bold text-ink transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <ArrowLeft className="w-4 h-4 text-primary" aria-hidden />
-                <span>Portail Tout près !</span>
+                <span>Retour au portail</span>
               </a>
-
-              <span className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-territoire-tint text-territoire text-small font-display font-bold">
-                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden />
-                <span>Open Data • Mise à jour auto 3h</span>
-              </span>
             </div>
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-meteo-tint text-meteo text-small font-display font-bold mb-3">
-              <CloudSun className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Service Météo • Tout près !</span>
-            </div>
-            <h1 className="font-display text-h1 tracking-tight text-ink">
-              Météo &amp; Conditions locales
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink">
+              Votre météo locale
             </h1>
-            <p className="text-body text-ink-soft mt-1.5 max-w-2xl">
-              Prévisions haute résolution par secteur, rafales sur le littoral, créneaux secs
-              et qualité de l&apos;air. Sélectionnez votre territoire.
+            <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
+              Prévisions, créneaux secs, vigilances et conditions au fil de la journée.
             </p>
           </div>
         </div>
