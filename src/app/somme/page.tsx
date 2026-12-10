@@ -1007,7 +1007,7 @@ export default function MeteoSommePage() {
         )}
       </main>
 
-      <BottomNav active="meteo" nuit />
+      <BottomNav active="meteo" />
     </div>
   );
 }
