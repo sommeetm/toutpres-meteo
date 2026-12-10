@@ -578,24 +578,24 @@ export default function MeteoSommePage() {
 
   return (
     <div className="min-h-screen bg-nuit text-nuit-ink font-sans pb-24">
-      <header className="bg-nuit-surface border-b border-white/15">
+      <header className="bg-[#EBF4FC] border-b border-line text-ink">
         <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-5">
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-3.5 min-w-0">
               <a
                 href="https://toutpres.org/"
-                className={`w-11 h-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center ${focusNuitClass}`}
+                className="w-11 h-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 aria-label="Accueil Tout près ! dans la Somme"
               >
                 <img
                   src="/logo-toutpres.svg"
                   alt="Tout près ! dans la Somme"
-                  className="w-full h-full object-cover rounded-full"
+                  className="w-11 h-11 object-contain"
                 />
               </a>
               <a
                 href="https://toutpres.org/"
-                className={`inline-block font-display text-h2 font-extrabold leading-none tracking-tight text-nuit-ink hover:text-nuit-accent transition rounded-control ${focusNuitClass}`}
+                className="font-display text-h2 font-extrabold leading-none tracking-tight text-ink hover:text-primary transition rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Tout près ! dans la Somme
               </a>
@@ -604,20 +604,20 @@ export default function MeteoSommePage() {
             <div className="flex items-center gap-2.5 flex-wrap">
               <a
                 href="https://toutpres.org/"
-                className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-nuit hover:bg-nuit/80 border border-white/15 text-small font-display font-bold text-nuit-ink transition ${focusNuitClass}`}
+                className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-surface hover:bg-white/80 border border-line text-small font-display font-bold text-ink transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <ArrowLeft className="w-4 h-4 text-nuit-accent" aria-hidden />
+                <ArrowLeft className="w-4 h-4 text-primary" aria-hidden />
                 <span>Retour au portail</span>
               </a>
             </div>
           </div>
 
           <div>
-            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-nuit-ink">
-              La météo locale dans la Somme
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink">
+              Votre météo locale
             </h1>
-            <p className="text-body text-nuit-soft mt-1.5 max-w-2xl leading-relaxed">
-              Vent sur le littoral, créneaux secs du jour, vigilance et qualité de l&apos;air.
+            <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
+              Prévisions, créneaux secs, vigilances et conditions au fil de la journée dans la Somme.
             </p>
           </div>
         </div>
