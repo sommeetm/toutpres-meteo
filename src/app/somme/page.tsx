@@ -1016,4 +1016,3 @@ export default function MeteoSommePage() {
     </div>
   );
 }
-```[cite: 11]
