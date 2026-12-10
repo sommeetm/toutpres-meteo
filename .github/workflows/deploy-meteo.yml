@@ -41,8 +41,12 @@ jobs:
           git add public/data/meteo-somme.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): mise à jour auto météo Somme [skip ci]"
+            git pull --rebase origin main
             git push
           fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
       - name: Install dependencies
         run: npm install
