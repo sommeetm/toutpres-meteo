@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CloudRain,
-  CloudSun,
   Compass,
   Droplets,
   LocateFixed,
@@ -204,7 +203,6 @@ function getUpcomingHourly(hourly: HourlyItem[], count = 16): HourlyItem[] {
 
   const targetMinutes = nextHour.getHours() * 60;
 
-  // Si un élément est déjà à l'heure suivante (cas "Ma position" ou commune recherchée), on le prend tel quel
   const firstMatch = String(hourly[0]?.heure || "").match(/^(\d{1,2}):(\d{2})/);
   if (firstMatch && Number(firstMatch[1]) * 60 === targetMinutes) {
     return hourly.slice(0, count);
@@ -371,7 +369,6 @@ async function searchCommunesFr(query: string): Promise<CommuneSuggestion[]> {
   const json = await res.json();
   const list: CommuneSuggestion[] = Array.isArray(json?.results) ? json.results : [];
 
-  // Prioriser la Somme (admin2 contient "Somme") si plusieurs communes portent le même nom
   return [...list].sort((a, b) => {
     const aSomme = String(a.admin2 || "").toLowerCase().includes("somme") ? 0 : 1;
     const bSomme = String(b.admin2 || "").toLowerCase().includes("somme") ? 0 : 1;
@@ -568,15 +565,6 @@ export default function MeteoSommePage() {
       ? geoSecteur
       : data?.secteurs.find((s) => s.id === selectedId) ?? data?.secteurs[0] ?? null;
 
-  const updatedLabel = data?.updatedAt
-    ? new Date(data.updatedAt).toLocaleString("fr-FR", {
-        day: "2-digit",
-        month: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-      })
-    : null;
-
   const nowHHMM = new Date().toTimeString().slice(0, 5);
   const isCurrentNight = secteur
     ? isNightAtTime(
@@ -623,20 +611,9 @@ export default function MeteoSommePage() {
                 href="https://toutpres.org/"
                 className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-nuit hover:bg-nuit/80 border border-white/15 text-small font-display font-bold text-nuit-ink transition ${focusNuitClass}`}
               >
-                <ArrowLeft className="w-4 h-4 text-nuit-accent" aria-hidden /> Portail Tout près !
+                <ArrowLeft className="w-4 h-4 text-nuit-accent" aria-hidden />
+                <span>Retour au portail</span>
               </a>
-              <a
-                href="https://sortirdanslasomme.toutpres.org/services/"
-                className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-nuit hover:bg-nuit/80 border border-amber/60 text-small font-display font-bold text-nuit-ink transition ${focusNuitClass}`}
-              >
-                Sortir dans la Somme <ArrowUpRight className="w-4 h-4 text-amber" aria-hidden />
-              </a>
-              {updatedLabel && (
-                <span className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-nuit border border-white/15 text-small font-display font-bold text-nuit-accent">
-                  <CloudSun className="w-4 h-4 text-nuit-accent" aria-hidden />
-                  Actualisé le {updatedLabel}
-                </span>
-              )}
             </div>
           </div>
 
@@ -666,7 +643,6 @@ export default function MeteoSommePage() {
 
         {data && secteur && (
           <>
-            {/* Sélecteur des secteurs + Recherche commune + Géolocalisation */}
             <section className="rounded-card bg-nuit-surface border border-white/15 p-4 sm:p-5 shadow-card space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-small font-display font-bold text-nuit-ink flex items-center gap-1.5">
@@ -675,7 +651,6 @@ export default function MeteoSommePage() {
                 <span className="text-small font-semibold text-nuit-soft">{secteur.zone}</span>
               </div>
 
-              {/* Barre de recherche d'une commune */}
               <div className="relative max-w-xl">
                 <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
                   <div className="relative flex-1 flex items-center">
@@ -815,7 +790,6 @@ export default function MeteoSommePage() {
               )}
             </section>
 
-            {/* 1. Carte principale « En ce moment » (chiffre 56 px Nunito) */}
             <article className="rounded-card bg-nuit-surface border border-white/15 p-6 sm:p-7 shadow-card">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
@@ -860,9 +834,7 @@ export default function MeteoSommePage() {
               </div>
             </article>
 
-            {/* 2. Deux cartes côte à côte : Vent & Littoral / Créneaux secs */}
             <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Carte Vent & Littoral */}
               <article className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card flex flex-col justify-between">
                 <div>
                   <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
@@ -888,7 +860,6 @@ export default function MeteoSommePage() {
                 </div>
               </article>
 
-              {/* Carte Créneaux secs (fond vert de la maquette) */}
               <article className="rounded-card bg-[#167D67] border border-white/15 p-6 shadow-card flex flex-col justify-between text-white">
                 <div>
                   <h2 className="font-display text-h2 font-bold text-white flex items-center gap-2">
@@ -924,7 +895,6 @@ export default function MeteoSommePage() {
               </article>
             </section>
 
-            {/* 3. Carte d'alerte avec bordure ambre : Gel, Vigilance, Qualité de l'air & Points d'attention */}
             <section className="rounded-card bg-nuit-surface border-2 border-amber p-6 shadow-card space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
@@ -955,7 +925,6 @@ export default function MeteoSommePage() {
               </div>
             </section>
 
-            {/* 4a. Évolution heure par heure : ligne défilante horizontale */}
             <section className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card">
               <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
                 <h2 className="font-display text-h2 font-bold text-nuit-ink flex items-center gap-2">
@@ -998,7 +967,6 @@ export default function MeteoSommePage() {
               </div>
             </section>
 
-            {/* 4b. Tendance sur 7 jours */}
             <section className="rounded-card bg-nuit-surface border border-white/15 p-6 shadow-card">
               <h2 className="font-display text-h2 font-bold text-nuit-ink mb-4 flex items-center gap-2">
                 <CloudRain className="w-5 h-5 text-nuit-accent shrink-0" aria-hidden />
@@ -1048,3 +1016,4 @@ export default function MeteoSommePage() {
     </div>
   );
 }
+```[cite: 11]
