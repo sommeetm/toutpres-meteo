@@ -593,17 +593,12 @@ export default function MeteoSommePage() {
                   className="w-full h-full object-cover rounded-full"
                 />
               </a>
-              <div className="min-w-0">
-                <a
-                  href="https://toutpres.org/"
-                  className={`inline-block font-display font-extrabold text-h2 leading-tight tracking-tight text-nuit-ink hover:text-nuit-accent transition rounded-control ${focusNuitClass}`}
-                >
-                  Tout près ! dans la Somme
-                </a>
-                <p className="text-small text-nuit-soft truncate">
-                  Prévisions haute résolution par secteur, commune ou position actuelle dans le 80.
-                </p>
-              </div>
+              <a
+                href="https://toutpres.org/"
+                className={`inline-block font-display text-h2 font-extrabold leading-none tracking-tight text-nuit-ink hover:text-nuit-accent transition rounded-control ${focusNuitClass}`}
+              >
+                Tout près ! dans la Somme
+              </a>
             </div>
 
             <div className="flex items-center gap-2.5 flex-wrap">
