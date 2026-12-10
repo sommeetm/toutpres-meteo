@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T17:00:14.991Z",
+  "updatedAt": "2026-12-10T17:28:44.657Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
     "nom": "Somme",
-    "maxRafaleDept": 60,
+    "maxRafaleDept": 61,
     "secteurMaxRafale": "Friville-Escarbotin & Ault",
     "minTempDept": 9,
     "maxPluieDept": 4.5,
@@ -28,12 +28,12 @@
         "temp": 12,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 29,
-        "rafalesKmh": 55,
+        "ventKmh": 27,
+        "rafalesKmh": 54,
         "direction": "NO",
         "weather": {
-          "label": "Couvert",
-          "icon": "cloud"
+          "label": "Bruine",
+          "icon": "drizzle"
         }
       },
       "air": {
@@ -437,12 +437,12 @@
       "lon": 1.8358,
       "littoral": false,
       "actuel": {
-        "temp": 12,
+        "temp": 11,
         "ressenti": 7,
-        "pluieMm": 0,
-        "ventKmh": 31,
-        "rafalesKmh": 53,
-        "direction": "O",
+        "pluieMm": 0.3,
+        "ventKmh": 32,
+        "rafalesKmh": 58,
+        "direction": "NO",
         "weather": {
           "label": "Bruine",
           "icon": "drizzle"
@@ -851,13 +851,13 @@
       "actuel": {
         "temp": 11,
         "ressenti": 5,
-        "pluieMm": 0.2,
+        "pluieMm": 0.5,
         "ventKmh": 45,
-        "rafalesKmh": 59,
-        "direction": "O",
+        "rafalesKmh": 57,
+        "direction": "NO",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -1265,11 +1265,11 @@
         "ressenti": 6,
         "pluieMm": 0,
         "ventKmh": 34,
-        "rafalesKmh": 55,
+        "rafalesKmh": 54,
         "direction": "NO",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -1676,11 +1676,11 @@
         "ressenti": 5,
         "pluieMm": 0,
         "ventKmh": 40,
-        "rafalesKmh": 60,
-        "direction": "O",
+        "rafalesKmh": 61,
+        "direction": "NO",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -2089,10 +2089,10 @@
         "pluieMm": 0,
         "ventKmh": 28,
         "rafalesKmh": 47,
-        "direction": "O",
+        "direction": "NO",
         "weather": {
-          "label": "Couvert",
-          "icon": "cloud"
+          "label": "Éclaircies",
+          "icon": "partly-cloudy"
         }
       },
       "air": {
@@ -2498,8 +2498,8 @@
         "temp": 11,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 25,
-        "rafalesKmh": 42,
+        "ventKmh": 27,
+        "rafalesKmh": 45,
         "direction": "O",
         "weather": {
           "label": "Couvert",
@@ -2907,10 +2907,10 @@
       "littoral": false,
       "actuel": {
         "temp": 11,
-        "ressenti": 7,
+        "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 25,
-        "rafalesKmh": 46,
+        "ventKmh": 30,
+        "rafalesKmh": 52,
         "direction": "NO",
         "weather": {
           "label": "Couvert",
@@ -3320,13 +3320,13 @@
       "actuel": {
         "temp": 11,
         "ressenti": 6,
-        "pluieMm": 1.2,
-        "ventKmh": 25,
-        "rafalesKmh": 47,
+        "pluieMm": 0.1,
+        "ventKmh": 28,
+        "rafalesKmh": 52,
         "direction": "NO",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -3733,9 +3733,9 @@
         "temp": 11,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 29,
-        "rafalesKmh": 51,
-        "direction": "NO",
+        "ventKmh": 31,
+        "rafalesKmh": 53,
+        "direction": "O",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
