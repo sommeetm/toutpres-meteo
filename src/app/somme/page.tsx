@@ -617,7 +617,7 @@ export default function MeteoSommePage() {
               Votre météo locale
             </h1>
             <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
-              Prévisions, créneaux secs, vigilances et conditions au fil de la journée dans la Somme.
+              Prévisions, créneaux secs, vigilances et conditions au fil de la journée.
             </p>
           </div>
         </div>
