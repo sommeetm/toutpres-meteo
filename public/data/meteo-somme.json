@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T16:58:35.261Z",
+  "updatedAt": "2026-12-10T17:00:14.991Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
     "nom": "Somme",
-    "maxRafaleDept": 59,
+    "maxRafaleDept": 60,
     "secteurMaxRafale": "Friville-Escarbotin & Ault",
     "minTempDept": 9,
     "maxPluieDept": 4.5,
@@ -37,7 +37,7 @@
         }
       },
       "air": {
-        "aqi": 23,
+        "aqi": 22,
         "niveau": "Correct",
         "couleur": "teal",
         "pm10": 9,
@@ -440,9 +440,9 @@
         "temp": 12,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 33,
+        "ventKmh": 31,
         "rafalesKmh": 53,
-        "direction": "NO",
+        "direction": "O",
         "weather": {
           "label": "Bruine",
           "icon": "drizzle"
@@ -849,11 +849,11 @@
       "lon": 1.6297,
       "littoral": true,
       "actuel": {
-        "temp": 12,
+        "temp": 11,
         "ressenti": 5,
-        "pluieMm": 0,
-        "ventKmh": 43,
-        "rafalesKmh": 58,
+        "pluieMm": 0.2,
+        "ventKmh": 45,
+        "rafalesKmh": 59,
         "direction": "O",
         "weather": {
           "label": "Bruine",
@@ -1261,7 +1261,7 @@
       "lon": 1.6681,
       "littoral": true,
       "actuel": {
-        "temp": 12,
+        "temp": 11,
         "ressenti": 6,
         "pluieMm": 0,
         "ventKmh": 34,
@@ -1273,7 +1273,7 @@
         }
       },
       "air": {
-        "aqi": 24,
+        "aqi": 25,
         "niveau": "Correct",
         "couleur": "teal",
         "pm10": 12,
@@ -1675,8 +1675,8 @@
         "temp": 11,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 39,
-        "rafalesKmh": 59,
+        "ventKmh": 40,
+        "rafalesKmh": 60,
         "direction": "O",
         "weather": {
           "label": "Bruine",
@@ -2087,8 +2087,8 @@
         "temp": 11,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 27,
-        "rafalesKmh": 46,
+        "ventKmh": 28,
+        "rafalesKmh": 47,
         "direction": "O",
         "weather": {
           "label": "Couvert",
@@ -2507,9 +2507,9 @@
         }
       },
       "air": {
-        "aqi": 22,
-        "niveau": "Correct",
-        "couleur": "teal",
+        "aqi": 20,
+        "niveau": "Bon",
+        "couleur": "emerald",
         "pm10": 8,
         "pm25": 4
       },
@@ -2909,20 +2909,20 @@
         "temp": 11,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 28,
-        "rafalesKmh": 49,
-        "direction": "O",
+        "ventKmh": 25,
+        "rafalesKmh": 46,
+        "direction": "NO",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
         }
       },
       "air": {
-        "aqi": 23,
+        "aqi": 22,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 7,
-        "pm25": 4
+        "pm10": 8,
+        "pm25": 3
       },
       "creneauxSecs": [
         "07:00 – 11:00",
@@ -3320,10 +3320,10 @@
       "actuel": {
         "temp": 11,
         "ressenti": 6,
-        "pluieMm": 0.2,
-        "ventKmh": 28,
-        "rafalesKmh": 52,
-        "direction": "O",
+        "pluieMm": 1.2,
+        "ventKmh": 25,
+        "rafalesKmh": 47,
+        "direction": "NO",
         "weather": {
           "label": "Bruine",
           "icon": "drizzle"
@@ -3334,7 +3334,7 @@
         "niveau": "Correct",
         "couleur": "teal",
         "pm10": 8,
-        "pm25": 4
+        "pm25": 3
       },
       "creneauxSecs": [
         "07:00 – 11:00",
@@ -3733,9 +3733,9 @@
         "temp": 11,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 30,
+        "ventKmh": 29,
         "rafalesKmh": 51,
-        "direction": "O",
+        "direction": "NO",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
