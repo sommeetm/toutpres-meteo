@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:38:10.844Z",
+  "updatedAt": "2026-12-10T22:41:00.030Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
@@ -1672,7 +1672,7 @@
       "lon": 1.5494,
       "littoral": true,
       "actuel": {
-        "temp": 11,
+        "temp": 10,
         "ressenti": 5,
         "pluieMm": 0.2,
         "ventKmh": 34,
@@ -2084,7 +2084,7 @@
       "lon": 2.6525,
       "littoral": false,
       "actuel": {
-        "temp": 9,
+        "temp": 10,
         "ressenti": 6,
         "pluieMm": 0,
         "ventKmh": 21,
@@ -2396,7 +2396,7 @@
             "icon": "drizzle"
           },
           "tempMin": 2,
-          "tempMax": 9,
+          "tempMax": 10,
           "pluieMm": 0.3,
           "pluieProb": 0,
           "ventMax": 19,
