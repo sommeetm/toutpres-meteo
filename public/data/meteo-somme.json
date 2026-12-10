@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-10T21:58:40.231Z",
+  "updatedAt": "2026-12-10T22:23:25.343Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
     "nom": "Somme",
     "maxRafaleDept": 53,
-    "secteurMaxRafale": "Friville-Escarbotin & Ault",
+    "secteurMaxRafale": "Saint-Valery-sur-Somme",
     "minTempDept": 9,
     "maxPluieDept": 5.3,
     "vigilances": [
@@ -28,8 +28,8 @@
         "temp": 10,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 22,
-        "rafalesKmh": 44,
+        "ventKmh": 25,
+        "rafalesKmh": 51,
         "direction": "NO",
         "weather": {
           "label": "Bruine",
@@ -37,11 +37,11 @@
         }
       },
       "air": {
-        "aqi": 23,
+        "aqi": 22,
         "niveau": "Correct",
         "couleur": "teal",
         "pm10": 6,
-        "pm25": 3
+        "pm25": 2
       },
       "creneauxSecs": [
         "07:00 – 10:00",
@@ -439,9 +439,9 @@
       "actuel": {
         "temp": 11,
         "ressenti": 7,
-        "pluieMm": 0,
-        "ventKmh": 27,
-        "rafalesKmh": 45,
+        "pluieMm": 0.1,
+        "ventKmh": 24,
+        "rafalesKmh": 40,
         "direction": "NO",
         "weather": {
           "label": "Bruine",
@@ -449,11 +449,11 @@
         }
       },
       "air": {
-        "aqi": 23,
+        "aqi": 22,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 7,
-        "pm25": 2
+        "pm10": 8,
+        "pm25": 3
       },
       "creneauxSecs": [
         "07:00 – 09:00",
@@ -852,20 +852,20 @@
         "temp": 11,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 41,
-        "rafalesKmh": 52,
+        "ventKmh": 38,
+        "rafalesKmh": 53,
         "direction": "NO",
         "weather": {
-          "label": "Couvert",
-          "icon": "cloud"
+          "label": "Bruine",
+          "icon": "drizzle"
         }
       },
       "air": {
-        "aqi": 24,
+        "aqi": 23,
         "niveau": "Correct",
         "couleur": "teal",
         "pm10": 8,
-        "pm25": 3
+        "pm25": 2
       },
       "creneauxSecs": [
         "07:00 – 09:00",
@@ -1263,17 +1263,17 @@
       "actuel": {
         "temp": 11,
         "ressenti": 6,
-        "pluieMm": 0.1,
-        "ventKmh": 26,
-        "rafalesKmh": 42,
+        "pluieMm": 0,
+        "ventKmh": 27,
+        "rafalesKmh": 43,
         "direction": "NO",
         "weather": {
-          "label": "Couvert",
-          "icon": "cloud"
+          "label": "Bruine",
+          "icon": "drizzle"
         }
       },
       "air": {
-        "aqi": 24,
+        "aqi": 23,
         "niveau": "Correct",
         "couleur": "teal",
         "pm10": 9,
@@ -1675,20 +1675,20 @@
         "temp": 11,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 35,
-        "rafalesKmh": 53,
+        "ventKmh": 29,
+        "rafalesKmh": 49,
         "direction": "NO",
         "weather": {
-          "label": "Couvert",
-          "icon": "cloud"
+          "label": "Bruine",
+          "icon": "drizzle"
         }
       },
       "air": {
-        "aqi": 25,
+        "aqi": 24,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 9,
-        "pm25": 3
+        "pm10": 8,
+        "pm25": 2
       },
       "creneauxSecs": [
         "07:00 – 09:00",
@@ -2087,8 +2087,8 @@
         "temp": 10,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 20,
-        "rafalesKmh": 36,
+        "ventKmh": 19,
+        "rafalesKmh": 33,
         "direction": "NO",
         "weather": {
           "label": "Bruine",
@@ -2096,11 +2096,11 @@
         }
       },
       "air": {
-        "aqi": 21,
-        "niveau": "Correct",
-        "couleur": "teal",
-        "pm10": 6,
-        "pm25": 2
+        "aqi": 20,
+        "niveau": "Bon",
+        "couleur": "emerald",
+        "pm10": 5,
+        "pm25": 3
       },
       "creneauxSecs": [
         "07:00 – 10:00",
@@ -2497,21 +2497,21 @@
       "actuel": {
         "temp": 10,
         "ressenti": 6,
-        "pluieMm": 0.1,
-        "ventKmh": 22,
-        "rafalesKmh": 39,
+        "pluieMm": 0,
+        "ventKmh": 20,
+        "rafalesKmh": 34,
         "direction": "NO",
         "weather": {
-          "label": "Bruine",
-          "icon": "drizzle"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
         "aqi": 20,
         "niveau": "Bon",
         "couleur": "emerald",
-        "pm10": 6,
-        "pm25": 2
+        "pm10": 5,
+        "pm25": 3
       },
       "creneauxSecs": [
         "07:00 – 10:00",
@@ -2910,19 +2910,19 @@
         "temp": 10,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 23,
-        "rafalesKmh": 40,
+        "ventKmh": 25,
+        "rafalesKmh": 45,
         "direction": "NO",
         "weather": {
-          "label": "Couvert",
-          "icon": "cloud"
+          "label": "Bruine",
+          "icon": "drizzle"
         }
       },
       "air": {
         "aqi": 22,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 7,
+        "pm10": 6,
         "pm25": 3
       },
       "creneauxSecs": [
@@ -3322,8 +3322,8 @@
         "temp": 10,
         "ressenti": 5,
         "pluieMm": 0,
-        "ventKmh": 22,
-        "rafalesKmh": 39,
+        "ventKmh": 24,
+        "rafalesKmh": 40,
         "direction": "NO",
         "weather": {
           "label": "Bruine",
@@ -3334,8 +3334,8 @@
         "aqi": 22,
         "niveau": "Correct",
         "couleur": "teal",
-        "pm10": 7,
-        "pm25": 3
+        "pm10": 6,
+        "pm25": 2
       },
       "creneauxSecs": [
         "07:00 – 11:00",
@@ -3735,7 +3735,7 @@
         "ressenti": 6,
         "pluieMm": 0,
         "ventKmh": 22,
-        "rafalesKmh": 37,
+        "rafalesKmh": 39,
         "direction": "NO",
         "weather": {
           "label": "Bruine",
@@ -3743,11 +3743,11 @@
         }
       },
       "air": {
-        "aqi": 21,
-        "niveau": "Correct",
-        "couleur": "teal",
+        "aqi": 20,
+        "niveau": "Bon",
+        "couleur": "emerald",
         "pm10": 6,
-        "pm25": 2
+        "pm25": 3
       },
       "creneauxSecs": [
         "07:00 – 10:00",
