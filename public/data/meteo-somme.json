@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:24:56.792Z",
+  "updatedAt": "2026-12-12T13:26:26.282Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
@@ -296,8 +296,8 @@
           "pluieMm": 0.3,
           "rafales": 38,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -1085,8 +1085,8 @@
           "pluieMm": 1.1,
           "rafales": 31,
           "weather": {
-            "label": "Pluie / Averses",
-            "icon": "rain"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -1138,8 +1138,8 @@
         {
           "date": "2026-12-12",
           "weather": {
-            "label": "Pluie / Averses",
-            "icon": "rain"
+            "label": "Bruine",
+            "icon": "drizzle"
           },
           "tempMin": 1,
           "tempMax": 9,
@@ -1496,8 +1496,8 @@
           "pluieMm": 1.1,
           "rafales": 23,
           "weather": {
-            "label": "Pluie / Averses",
-            "icon": "rain"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -1518,8 +1518,8 @@
           "pluieMm": 0,
           "rafales": 30,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         },
         {
@@ -1529,8 +1529,8 @@
           "pluieMm": 0.1,
           "rafales": 31,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -1549,8 +1549,8 @@
         {
           "date": "2026-12-12",
           "weather": {
-            "label": "Pluie / Averses",
-            "icon": "rain"
+            "label": "Bruine",
+            "icon": "drizzle"
           },
           "tempMin": 0,
           "tempMax": 10,
@@ -1918,8 +1918,8 @@
           "pluieMm": 0,
           "rafales": 35,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         },
         {
@@ -1951,8 +1951,8 @@
           "pluieMm": 0,
           "rafales": 34,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         }
       ],
@@ -2240,8 +2240,8 @@
           "pluieMm": 0,
           "rafales": 15,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Ciel dégagé",
+            "icon": "sun"
           }
         },
         {
@@ -2328,8 +2328,8 @@
           "pluieMm": 0.1,
           "rafales": 24,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -2661,8 +2661,8 @@
           "pluieMm": 0,
           "rafales": 17,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Éclaircies",
+            "icon": "partly-cloudy"
           }
         },
         {
@@ -2796,8 +2796,8 @@
         {
           "date": "2026-12-13",
           "weather": {
-            "label": "Pluie / Averses",
-            "icon": "rain"
+            "label": "Bruine",
+            "icon": "drizzle"
           },
           "tempMin": 4,
           "tempMax": 10,
@@ -3060,8 +3060,8 @@
           "pluieMm": 0,
           "rafales": 25,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Éclaircies",
+            "icon": "partly-cloudy"
           }
         },
         {
@@ -3148,8 +3148,8 @@
           "pluieMm": 0.1,
           "rafales": 32,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Bruine",
+            "icon": "drizzle"
           }
         },
         {
@@ -3181,8 +3181,8 @@
           "pluieMm": 0,
           "rafales": 34,
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Couvert",
+            "icon": "cloud"
           }
         }
       ],
@@ -3470,8 +3470,8 @@
           "pluieMm": 0,
           "rafales": 21,
           "weather": {
-            "label": "Couvert",
-            "icon": "cloud"
+            "label": "Ciel dégagé",
+            "icon": "sun"
           }
         },
         {
@@ -4026,8 +4026,8 @@
         {
           "date": "2026-12-13",
           "weather": {
-            "label": "Bruine",
-            "icon": "drizzle"
+            "label": "Pluie / Averses",
+            "icon": "rain"
           },
           "tempMin": 3,
           "tempMax": 11,
