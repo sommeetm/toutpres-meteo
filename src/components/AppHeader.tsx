@@ -50,19 +50,19 @@ interface PortalNotification {
 }
 
 const DISMISSED_STORAGE_KEY = "toutpres_dismissed_notifs_v1";
-const OPEN_INTRO_EVENT = "toutpres:open-intro";
+const PORTAL_INTRO_URL = "https://toutpres.org/?intro=1";
 
 const DEFAULT_NOTIFICATIONS: PortalNotification[] = [
   {
     id: "builtin-intro-slides",
     kind: "intro",
     severity: "info",
-    title: "Découvrir Tout près",
+    title: "Découvrir Tout près ! en slides",
     body: "Revoir la présentation des univers, balades, agenda, services et météo.",
     source_brique: "portail",
     items_count: null,
     action_label: "Voir les slides",
-    action_href: null,
+    action_href: PORTAL_INTRO_URL,
     trigger_intro: true,
     is_active: true,
     starts_at: "2025-01-01T00:00:00Z",
@@ -150,7 +150,9 @@ export default function AppHeader({
             return new Date(row.expires_at).getTime() > Date.now();
           });
 
-          const hasIntro = validRows.some((r) => r.trigger_intro || r.kind === "intro");
+          const hasIntro = validRows.some(
+            (r) => r.trigger_intro || r.kind === "intro"
+          );
           setNotifications(
             hasIntro ? validRows : [...validRows, ...DEFAULT_NOTIFICATIONS]
           );
@@ -231,18 +233,13 @@ export default function AppHeader({
   }
 
   function handleTriggerNotification(item: PortalNotification) {
+    setBellOpen(false);
     if (item.trigger_intro || item.kind === "intro") {
-      setBellOpen(false);
-      if (window.location.pathname === "/" || window.location.pathname === "") {
-        window.dispatchEvent(new CustomEvent(OPEN_INTRO_EVENT));
-      } else {
-        window.location.href = "https://toutpres.org/";
-      }
+      window.location.href = item.action_href || PORTAL_INTRO_URL;
       return;
     }
 
     if (item.action_href) {
-      setBellOpen(false);
       window.location.href = item.action_href;
     }
   }
@@ -318,7 +315,7 @@ export default function AppHeader({
               >
                 <Bell className="w-4 h-4 lg:w-5 lg:h-5" aria-hidden />
                 {unreadCount > 0 && (
-                  <span className=" -top-1 -right-1 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center shadow-xs">
+                  <span className="-top-1 -right-1 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center shadow-xs">
                     {unreadCount > 9 ? "9+" : unreadCount}
                   </span>
                 )}
@@ -422,7 +419,9 @@ export default function AppHeader({
                               {isUnread && (
                                 <button
                                   type="button"
-                                  onClick={() => handleDismissNotification(item.id)}
+                                  onClick={() =>
+                                    handleDismissNotification(item.id)
+                                  }
                                   aria-label={`Masquer ${item.title}`}
                                   className={`p-1 rounded text-ink-soft hover:text-ink cursor-pointer shrink-0 ${focusClass}`}
                                 >
@@ -468,7 +467,10 @@ export default function AppHeader({
                 href="https://toutpres.org/"
                 className={`min-h-10 lg:min-h-11 inline-flex items-center gap-1.5 px-3 lg:px-4 py-1.5 lg:py-2 rounded-control bg-surface/95 hover:bg-surface text-ink text-xs lg:text-small font-display font-bold transition shrink-0 shadow-xs ${focusClass}`}
               >
-                <ArrowLeft className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-amber" aria-hidden />
+                <ArrowLeft
+                  className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-amber"
+                  aria-hidden
+                />
                 <span className="hidden sm:inline">Retour au portail</span>
                 <span className="sm:hidden">Portail</span>
               </a>
@@ -477,7 +479,10 @@ export default function AppHeader({
         </div>
 
         {searchOpen && (
-          <form onSubmit={handleSearchSubmit} className="mt-2.5 flex items-center gap-2">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="mt-2.5 flex items-center gap-2"
+          >
             <div className="relative flex-1 flex items-center">
               <Compass
                 className="w-4 h-4 text-ink-soft absolute left-3.5 pointer-events-none"
