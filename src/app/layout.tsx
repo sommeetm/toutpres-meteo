@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import AppHeader from "@/components/AppHeader";
 
 export const metadata: Metadata = {
   title: {
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="min-h-screen bg-sable pb-24 font-sans text-body text-ink antialiased">
+        <AppHeader active="meteo" showBackToPortal={true} />
         {children}
       </body>
     </html>
