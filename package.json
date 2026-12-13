@@ -9,6 +9,7 @@
     "update:meteo": "node scripts/update-meteo.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
     "lucide-react": "^0.468.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
