@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T14:36:51.194Z",
+  "updatedAt": "2026-12-13T14:38:37.804Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
@@ -28,7 +28,7 @@
         "temp": 11,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 14,
+        "ventKmh": 15,
         "rafalesKmh": 28,
         "direction": "O",
         "weather": {
@@ -440,7 +440,7 @@
         "pluieMm": 0,
         "ventKmh": 16,
         "rafalesKmh": 30,
-        "direction": "O",
+        "direction": "NO",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -635,7 +635,7 @@
         },
         {
           "heure": "16:00",
-          "temp": 11,
+          "temp": 10,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 26,
@@ -845,12 +845,12 @@
       "lon": 1.6297,
       "littoral": true,
       "actuel": {
-        "temp": 11,
+        "temp": 10,
         "ressenti": 6,
         "pluieMm": 0,
         "ventKmh": 26,
         "rafalesKmh": 32,
-        "direction": "O",
+        "direction": "NO",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -1260,7 +1260,7 @@
         "pluieMm": 0,
         "ventKmh": 20,
         "rafalesKmh": 32,
-        "direction": "O",
+        "direction": "NO",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -1444,7 +1444,7 @@
         },
         {
           "heure": "15:00",
-          "temp": 11,
+          "temp": 10,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 33,
@@ -1499,7 +1499,7 @@
         },
         {
           "heure": "20:00",
-          "temp": 7,
+          "temp": 6,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 14,
@@ -2488,7 +2488,7 @@
         "temp": 10,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 16,
+        "ventKmh": 17,
         "rafalesKmh": 30,
         "direction": "O",
         "weather": {
@@ -2707,7 +2707,7 @@
         },
         {
           "heure": "18:00",
-          "temp": 8,
+          "temp": 9,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 10,
@@ -3308,7 +3308,7 @@
         "temp": 9,
         "ressenti": 6,
         "pluieMm": 0,
-        "ventKmh": 14,
+        "ventKmh": 15,
         "rafalesKmh": 25,
         "direction": "O",
         "weather": {
@@ -3495,7 +3495,7 @@
         },
         {
           "heure": "15:00",
-          "temp": 9,
+          "temp": 10,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 30,
@@ -3721,7 +3721,7 @@
         "pluieMm": 0,
         "ventKmh": 18,
         "rafalesKmh": 31,
-        "direction": "O",
+        "direction": "NO",
         "weather": {
           "label": "Couvert",
           "icon": "cloud"
@@ -3916,7 +3916,7 @@
         },
         {
           "heure": "16:00",
-          "temp": 10,
+          "temp": 9,
           "pluieProb": 0,
           "pluieMm": 0,
           "rafales": 30,
