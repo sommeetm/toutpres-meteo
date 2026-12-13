@@ -974,5 +974,3 @@ export default function MeteoSommePage() {
     </div>
   );
 }
-
-Pense bien à vérifier que `src/lib/supabase.ts` et les variables `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` sont aussi présents dans le dépôt `toutpres-meteo` (workflow GitHub Actions). Quelle est la brique suivante ?
