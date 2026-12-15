@@ -14,6 +14,53 @@ const SECTEURS_SOMME = [
   { id: "doullens", nom: "Doullens", zone: "Vallée de l'Authie", lat: 50.1567, lon: 2.3408, littoral: false },
 ];
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchJsonWithRetry(url, label, { retries = 4, baseDelayMs = 5000 } = {}) {
+  let lastStatus = 0;
+
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: {
+          "User-Agent": "ToutPresDansLaSomme-MeteoBot/1.0 (https://meteo.toutpres.org)",
+          Accept: "application/json",
+        },
+      });
+
+      if (res.ok) {
+        return await res.json();
+      }
+
+      lastStatus = res.status;
+      const retryable = res.status === 429 || (res.status >= 500 && res.status < 600);
+      if (!retryable || attempt === retries) {
+        break;
+      }
+
+      const retryAfterHeader = Number(res.headers.get("retry-after"));
+      const delayMs =
+        Number.isFinite(retryAfterHeader) && retryAfterHeader > 0
+          ? Math.min(retryAfterHeader * 1000, 60_000)
+          : baseDelayMs * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 1500);
+
+      console.warn(
+        `[${label}] HTTP ${res.status} (tentative ${attempt}/${retries}) — nouvelle tentative dans ${Math.round(delayMs / 1000)}s...`
+      );
+      await sleep(delayMs);
+    } catch (err) {
+      if (attempt === retries) throw err;
+      const delayMs = baseDelayMs * Math.pow(2, attempt - 1);
+      console.warn(
+        `[${label}] Erreur réseau (${err.message}) — nouvelle tentative dans ${Math.round(delayMs / 1000)}s...`
+      );
+      await sleep(delayMs);
+    }
+  }
+
+  throw new Error(`Erreur ${label} (${lastStatus || "réseau"})`);
+}
+
 function decodeWeatherCode(code) {
   if (code === 0) return { label: "Ciel dégagé", icon: "sun" };
   if (code === 1 || code === 2) return { label: "Éclaircies", icon: "partly-cloudy" };
@@ -47,7 +94,10 @@ function calculerCreneauxSecs(hourlyTimes, hourlyPrecipProb, hourlyPrecip, hourl
   for (let i = 0; i < Math.min(24, hourlyTimes.length); i++) {
     const heure = Number(hourlyTimes[i].slice(11, 13));
     const isDayWindow = heure >= 7 && heure <= 21;
-    const isDry = (hourlyPrecip[i] ?? 0) < 0.2 && (hourlyPrecipProb[i] ?? 0) < 35 && ![95, 96, 99].includes(hourlyCode[i]);
+    const isDry =
+      (hourlyPrecip[i] ?? 0) < 0.2 &&
+      (hourlyPrecipProb[i] ?? 0) < 35 &&
+      ![95, 96, 99].includes(hourlyCode[i]);
 
     if (isDayWindow && isDry) {
       if (start === null) start = hourlyTimes[i].slice(11, 16);
@@ -63,29 +113,67 @@ function calculerCreneauxSecs(hourlyTimes, hourlyPrecipProb, hourlyPrecip, hourl
 }
 
 async function main() {
+  const outDir = path.join(process.cwd(), "public", "data");
+  const outFile = path.join(outDir, "meteo-somme.json");
+
   const lats = SECTEURS_SOMME.map((s) => s.lat).join(",");
   const lons = SECTEURS_SOMME.map((s) => s.lon).join(",");
 
-  const meteoUrl =
-    `https://api.open-meteo.com/v1/meteofrance?latitude=${lats}&longitude=${lons}` +
+  const commonParams =
+    `?latitude=${lats}&longitude=${lons}` +
     `&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m` +
     `&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m` +
     `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,uv_index_max` +
     `&timezone=Europe%2FParis&forecast_days=7`;
+
+  const meteoFranceUrl = `https://api.open-meteo.com/v1/meteofrance${commonParams}`;
+  const forecastFallbackUrl = `https://api.open-meteo.com/v1/forecast${commonParams}`;
 
   const airUrl =
     `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}` +
     `&current=european_aqi,pm10,pm2_5,nitrogen_dioxide,ozone` +
     `&timezone=Europe%2FParis`;
 
-  const [meteoRes, airRes] = await Promise.all([fetch(meteoUrl), fetch(airUrl)]);
-
-  if (!meteoRes.ok) {
-    throw new Error(`Erreur Open-Meteo (${meteoRes.status})`);
+  let meteoJson;
+  try {
+    meteoJson = await fetchJsonWithRetry(meteoFranceUrl, "Open-Meteo Météo-France", {
+      retries: 3,
+      baseDelayMs: 5000,
+    });
+  } catch (err) {
+    console.warn(`${err.message} — bascule sur l'endpoint /v1/forecast...`);
+    await sleep(3000);
+    try {
+      meteoJson = await fetchJsonWithRetry(forecastFallbackUrl, "Open-Meteo Forecast", {
+        retries: 3,
+        baseDelayMs: 6000,
+      });
+    } catch (fallbackErr) {
+      // Si un fichier précédent existe déjà, on le conserve pour ne pas bloquer le déploiement
+      try {
+        await fs.access(outFile);
+        console.warn(
+          `Open-Meteo temporairement saturé (${fallbackErr.message}) : conservation du fichier meteo-somme.json existant.`
+        );
+        return;
+      } catch {
+        throw fallbackErr;
+      }
+    }
   }
 
-  const meteoJson = await meteoRes.json();
-  const airJson = airRes.ok ? await airRes.json() : [];
+  // Petite pause avant l'appel qualité de l'air pour éviter de déclencher le rate-limit
+  await sleep(1500);
+
+  let airJson = [];
+  try {
+    airJson = await fetchJsonWithRetry(airUrl, "Open-Meteo Air Quality", {
+      retries: 3,
+      baseDelayMs: 4000,
+    });
+  } catch (airErr) {
+    console.warn(`Qualité de l'air indisponible (${airErr.message}) — valeurs par défaut appliquées.`);
+  }
 
   const meteoList = Array.isArray(meteoJson) ? meteoJson : [meteoJson];
   const airList = Array.isArray(airJson) ? airJson : [airJson];
@@ -221,9 +309,8 @@ async function main() {
     secteurs,
   };
 
-  const outDir = path.join(process.cwd(), "public", "data");
   await fs.mkdir(outDir, { recursive: true });
-  await fs.writeFile(path.join(outDir, "meteo-somme.json"), JSON.stringify(output, null, 2), "utf8");
+  await fs.writeFile(outFile, JSON.stringify(output, null, 2), "utf8");
   console.log("Fichier public/data/meteo-somme.json généré avec succès.");
 }
 
