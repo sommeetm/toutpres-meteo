@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T10:43:51.494Z",
+  "updatedAt": "2026-12-15T10:51:15.857Z",
   "source": "Open Data Météo-France (AROME/ARPEGE) & Copernicus CAMS via Open-Meteo",
   "departement": {
     "code": "80",
     "nom": "Somme",
-    "maxRafaleDept": 36,
+    "maxRafaleDept": 37,
     "secteurMaxRafale": "Abbeville",
     "minTempDept": 9,
     "maxPluieDept": 0,
@@ -25,11 +25,11 @@
       "lon": 2.2958,
       "littoral": false,
       "actuel": {
-        "temp": 11,
-        "ressenti": 7,
+        "temp": 12,
+        "ressenti": 8,
         "pluieMm": 0,
         "ventKmh": 17,
-        "rafalesKmh": 34,
+        "rafalesKmh": 33,
         "direction": "SO",
         "weather": {
           "label": "Couvert",
@@ -435,15 +435,15 @@
       "lon": 1.8358,
       "littoral": false,
       "actuel": {
-        "temp": 11,
+        "temp": 12,
         "ressenti": 8,
         "pluieMm": 0,
         "ventKmh": 20,
-        "rafalesKmh": 36,
+        "rafalesKmh": 37,
         "direction": "SO",
         "weather": {
-          "label": "Éclaircies",
-          "icon": "partly-cloudy"
+          "label": "Ciel dégagé",
+          "icon": "sun"
         }
       },
       "air": {
@@ -852,8 +852,8 @@
         "rafalesKmh": 34,
         "direction": "SO",
         "weather": {
-          "label": "Éclaircies",
-          "icon": "partly-cloudy"
+          "label": "Ciel dégagé",
+          "icon": "sun"
         }
       },
       "air": {
@@ -1256,10 +1256,10 @@
       "littoral": true,
       "actuel": {
         "temp": 11,
-        "ressenti": 7,
+        "ressenti": 8,
         "pluieMm": 0,
         "ventKmh": 19,
-        "rafalesKmh": 31,
+        "rafalesKmh": 30,
         "direction": "SO",
         "weather": {
           "label": "Éclaircies",
@@ -1668,8 +1668,8 @@
         "temp": 11,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 21,
-        "rafalesKmh": 35,
+        "ventKmh": 18,
+        "rafalesKmh": 32,
         "direction": "SO",
         "weather": {
           "label": "Éclaircies",
@@ -2078,12 +2078,12 @@
         "temp": 11,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 18,
-        "rafalesKmh": 31,
+        "ventKmh": 20,
+        "rafalesKmh": 34,
         "direction": "SO",
         "weather": {
-          "label": "Éclaircies",
-          "icon": "partly-cloudy"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -2488,8 +2488,8 @@
         "temp": 11,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 16,
-        "rafalesKmh": 27,
+        "ventKmh": 18,
+        "rafalesKmh": 30,
         "direction": "SO",
         "weather": {
           "label": "Couvert",
@@ -2898,12 +2898,12 @@
         "temp": 11,
         "ressenti": 7,
         "pluieMm": 0,
-        "ventKmh": 17,
-        "rafalesKmh": 28,
+        "ventKmh": 18,
+        "rafalesKmh": 32,
         "direction": "SO",
         "weather": {
-          "label": "Éclaircies",
-          "icon": "partly-cloudy"
+          "label": "Couvert",
+          "icon": "cloud"
         }
       },
       "air": {
@@ -3309,7 +3309,7 @@
         "ressenti": 7,
         "pluieMm": 0,
         "ventKmh": 20,
-        "rafalesKmh": 34,
+        "rafalesKmh": 35,
         "direction": "SO",
         "weather": {
           "label": "Couvert",
@@ -3719,7 +3719,7 @@
         "ressenti": 7,
         "pluieMm": 0,
         "ventKmh": 20,
-        "rafalesKmh": 32,
+        "rafalesKmh": 34,
         "direction": "SO",
         "weather": {
           "label": "Couvert",
